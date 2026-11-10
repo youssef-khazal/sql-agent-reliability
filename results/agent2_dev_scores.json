@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:8b",
+ "split": "dev",
+ "questions": 266,
+ "answered": 266,
+ "unscorable": 0,
+ "correct": 0.4211,
+ "silent_errors": 0.4962,
+ "visible_errors": 0.0827,
+ "no_answer": 0.0,
+ "mean_steps": 3.63,
+ "median_seconds": 11.9,
+ "vs_baseline": {
+  "questions": 266,
+  "baseline_correct": 0.3835,
+  "agent_correct": 0.4211,
+  "fixed_by_agent": 35,
+  "broken_by_agent": 25
+ },
+ "vs_agent_v1": {
+  "v1_correct": 0.4023,
+  "fixed": 23,
+  "broken": 18
+ }
+}

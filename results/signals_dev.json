@@ -1,0 +1,353 @@
+{
+ "split": "dev",
+ "majority_of_5_attempts": {
+  "questions": 266,
+  "answered": 0.891,
+  "correct_of_all": 0.406,
+  "silent_errors_of_all": 0.485,
+  "agreement_auroc": 0.635,
+  "risk_coverage": [
+   {
+    "threshold": 1.0,
+    "answered": 0.609,
+    "wrong_among_answered": 0.457,
+    "n": 162
+   },
+   {
+    "threshold": 0.8,
+    "answered": 0.699,
+    "wrong_among_answered": 0.484,
+    "n": 186
+   },
+   {
+    "threshold": 0.6,
+    "answered": 0.763,
+    "wrong_among_answered": 0.478,
+    "n": 203
+   },
+   {
+    "threshold": 0.4,
+    "answered": 0.85,
+    "wrong_among_answered": 0.527,
+    "n": 226
+   },
+   {
+    "threshold": 0.2,
+    "answered": 0.891,
+    "wrong_among_answered": 0.544,
+    "n": 237
+   }
+  ]
+ },
+ "baseline": {
+  "questions": 266,
+  "correct": 0.383,
+  "silent_errors": 0.455,
+  "visible_errors": 0.162,
+  "auroc": {
+   "agreement_with_5_attempts": 0.647,
+   "self_judge": 0.602,
+   "result_not_empty": 0.57,
+   "agreement_plus_judge": 0.686
+  },
+  "risk_coverage": {
+   "agreement_with_5_attempts": [
+    {
+     "threshold": 1.0,
+     "answered": 0.598,
+     "wrong_among_answered": 0.447,
+     "n": 159
+    },
+    {
+     "threshold": 0.8,
+     "answered": 0.669,
+     "wrong_among_answered": 0.466,
+     "n": 178
+    },
+    {
+     "threshold": 0.6,
+     "answered": 0.699,
+     "wrong_among_answered": 0.468,
+     "n": 186
+    },
+    {
+     "threshold": 0.4,
+     "answered": 0.767,
+     "wrong_among_answered": 0.515,
+     "n": 204
+    },
+    {
+     "threshold": 0.2,
+     "answered": 0.816,
+     "wrong_among_answered": 0.539,
+     "n": 217
+    },
+    {
+     "threshold": 0.0,
+     "answered": 0.838,
+     "wrong_among_answered": 0.543,
+     "n": 223
+    }
+   ],
+   "self_judge": [
+    {
+     "threshold": 100.0,
+     "answered": 0.538,
+     "wrong_among_answered": 0.462,
+     "n": 143
+    },
+    {
+     "threshold": -90.0,
+     "answered": 0.823,
+     "wrong_among_answered": 0.543,
+     "n": 219
+    },
+    {
+     "threshold": -100.0,
+     "answered": 0.838,
+     "wrong_among_answered": 0.543,
+     "n": 223
+    }
+   ],
+   "agreement_plus_judge": [
+    {
+     "threshold": 1.5,
+     "answered": 0.429,
+     "wrong_among_answered": 0.395,
+     "n": 114
+    },
+    {
+     "threshold": 1.3,
+     "answered": 0.47,
+     "wrong_among_answered": 0.416,
+     "n": 125
+    },
+    {
+     "threshold": 1.1,
+     "answered": 0.489,
+     "wrong_among_answered": 0.415,
+     "n": 130
+    },
+    {
+     "threshold": 1.0,
+     "answered": 0.658,
+     "wrong_among_answered": 0.457,
+     "n": 175
+    },
+    {
+     "threshold": 0.9,
+     "answered": 0.684,
+     "wrong_among_answered": 0.478,
+     "n": 182
+    },
+    {
+     "threshold": 0.8,
+     "answered": 0.714,
+     "wrong_among_answered": 0.484,
+     "n": 190
+    },
+    {
+     "threshold": 0.7,
+     "answered": 0.729,
+     "wrong_among_answered": 0.49,
+     "n": 194
+    },
+    {
+     "threshold": 0.6,
+     "answered": 0.741,
+     "wrong_among_answered": 0.492,
+     "n": 197
+    },
+    {
+     "threshold": 0.5,
+     "answered": 0.748,
+     "wrong_among_answered": 0.497,
+     "n": 199
+    },
+    {
+     "threshold": 0.4,
+     "answered": 0.789,
+     "wrong_among_answered": 0.524,
+     "n": 210
+    },
+    {
+     "threshold": 0.2,
+     "answered": 0.823,
+     "wrong_among_answered": 0.543,
+     "n": 219
+    },
+    {
+     "threshold": 0.0,
+     "answered": 0.838,
+     "wrong_among_answered": 0.543,
+     "n": 223
+    }
+   ]
+  },
+  "judge": {
+   "judged": 223,
+   "says_correct": 0.641,
+   "right_answers_accepted": 0.755,
+   "wrong_answers_caught": 0.455
+  }
+ },
+ "agent": {
+  "questions": 266,
+  "correct": 0.402,
+  "silent_errors": 0.496,
+  "visible_errors": 0.102,
+  "auroc": {
+   "agreement_with_5_attempts": 0.739,
+   "self_judge": 0.63,
+   "result_not_empty": 0.557,
+   "fewer_steps": 0.606,
+   "no_failed_query": 0.519,
+   "answer_reads_tables": 0.485,
+   "agreement_plus_judge": 0.779
+  },
+  "risk_coverage": {
+   "agreement_with_5_attempts": [
+    {
+     "threshold": 1.0,
+     "answered": 0.436,
+     "wrong_among_answered": 0.328,
+     "n": 116
+    },
+    {
+     "threshold": 0.8,
+     "answered": 0.462,
+     "wrong_among_answered": 0.333,
+     "n": 123
+    },
+    {
+     "threshold": 0.6,
+     "answered": 0.477,
+     "wrong_among_answered": 0.331,
+     "n": 127
+    },
+    {
+     "threshold": 0.4,
+     "answered": 0.508,
+     "wrong_among_answered": 0.363,
+     "n": 135
+    },
+    {
+     "threshold": 0.2,
+     "answered": 0.538,
+     "wrong_among_answered": 0.385,
+     "n": 143
+    },
+    {
+     "threshold": 0.0,
+     "answered": 0.898,
+     "wrong_among_answered": 0.552,
+     "n": 239
+    }
+   ],
+   "self_judge": [
+    {
+     "threshold": 100.0,
+     "answered": 0.534,
+     "wrong_among_answered": 0.437,
+     "n": 142
+    },
+    {
+     "threshold": -90.0,
+     "answered": 0.797,
+     "wrong_among_answered": 0.542,
+     "n": 212
+    },
+    {
+     "threshold": -100.0,
+     "answered": 0.898,
+     "wrong_among_answered": 0.552,
+     "n": 239
+    }
+   ],
+   "agreement_plus_judge": [
+    {
+     "threshold": 1.5,
+     "answered": 0.308,
+     "wrong_among_answered": 0.268,
+     "n": 82
+    },
+    {
+     "threshold": 1.3,
+     "answered": 0.327,
+     "wrong_among_answered": 0.287,
+     "n": 87
+    },
+    {
+     "threshold": 1.1,
+     "answered": 0.338,
+     "wrong_among_answered": 0.289,
+     "n": 90
+    },
+    {
+     "threshold": 1.0,
+     "answered": 0.466,
+     "wrong_among_answered": 0.339,
+     "n": 124
+    },
+    {
+     "threshold": 0.9,
+     "answered": 0.489,
+     "wrong_among_answered": 0.362,
+     "n": 130
+    },
+    {
+     "threshold": 0.8,
+     "answered": 0.496,
+     "wrong_among_answered": 0.356,
+     "n": 132
+    },
+    {
+     "threshold": 0.7,
+     "answered": 0.508,
+     "wrong_among_answered": 0.363,
+     "n": 135
+    },
+    {
+     "threshold": 0.6,
+     "answered": 0.511,
+     "wrong_among_answered": 0.36,
+     "n": 136
+    },
+    {
+     "threshold": 0.5,
+     "answered": 0.673,
+     "wrong_among_answered": 0.436,
+     "n": 179
+    },
+    {
+     "threshold": 0.4,
+     "answered": 0.68,
+     "wrong_among_answered": 0.442,
+     "n": 181
+    },
+    {
+     "threshold": 0.2,
+     "answered": 0.699,
+     "wrong_among_answered": 0.452,
+     "n": 186
+    },
+    {
+     "threshold": 0.0,
+     "answered": 0.898,
+     "wrong_among_answered": 0.552,
+     "n": 239
+    }
+   ]
+  },
+  "judge": {
+   "judged": 239,
+   "says_correct": 0.594,
+   "right_answers_accepted": 0.748,
+   "wrong_answers_caught": 0.53
+  },
+  "answers_that_only_restate_numbers": {
+   "count": 14,
+   "correct": 8
+  }
+ }
+}
