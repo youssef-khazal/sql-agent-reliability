@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.agent import run  # noqa: E402
 from sqlagent.db import ROOT, execute, questions  # noqa: E402
-from sqlagent.llm import MODEL  # noqa: E402
+from sqlagent.llm import MODEL, TAG, THINK  # noqa: E402
 from sqlagent.scoring import outcome  # noqa: E402
 
 
@@ -37,7 +37,7 @@ def main() -> None:
     ap.add_argument("--version", type=int, default=1, choices=[1, 2])
     a = ap.parse_args()
     qs = questions(a.split)
-    name = "agent" if a.version == 1 else f"agent{a.version}"
+    name = ("agent" if a.version == 1 else f"agent{a.version}") + TAG
     path = ROOT / "results" / f"{name}_{a.split}.jsonl"
     path.parent.mkdir(exist_ok=True)
     done = load(path)
@@ -67,7 +67,7 @@ def main() -> None:
     rs = [r for r in rs if r["outcome"] != "unscorable"]
     n = max(len(rs), 1)
     c = Counter(r["outcome"] for r in rs)
-    res = {"model": MODEL, "split": a.split, "questions": len(qs), "answered": len(rs), "unscorable": unscorable,
+    res = {"model": MODEL, "reasoning": THINK, "split": a.split, "questions": len(qs), "answered": len(rs), "unscorable": unscorable,
            "correct": round(c["correct"] / n, 4), "silent_errors": round(c["wrong"] / n, 4),
            "visible_errors": round(c["error"] / n, 4), "no_answer": round(c["no_answer"] / n, 4),
            "mean_steps": round(sum(r["steps"] for r in rs) / n, 2),

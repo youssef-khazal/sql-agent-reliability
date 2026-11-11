@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.db import ROOT, execute, questions, schema_text  # noqa: E402
-from sqlagent.llm import MODEL  # noqa: E402
+from sqlagent.llm import MODEL, TAG, THINK  # noqa: E402
 from sqlagent.oneshot import ask  # noqa: E402
 from sqlagent.scoring import outcome  # noqa: E402
 
@@ -30,7 +30,7 @@ def main() -> None:
     ap.add_argument("--scores", action="store_true")
     a = ap.parse_args()
     qs = questions(a.split)
-    path = ROOT / "results" / f"baseline_{a.split}.jsonl"
+    path = ROOT / "results" / f"baseline{TAG}_{a.split}.jsonl"
     path.parent.mkdir(exist_ok=True)
     done = {}
     if path.exists():
@@ -64,13 +64,19 @@ def main() -> None:
     unscorable = sum(r["outcome"] == "unscorable" for r in rs)
     rs = [r for r in rs if r["outcome"] != "unscorable"]
     n = max(len(rs), 1)
-    res = {"model": MODEL, "split": a.split, "questions": len(qs), "answered": len(rs), "unscorable": unscorable,
+    res = {"model": MODEL, "reasoning": THINK, "split": a.split, "questions": len(qs), "answered": len(rs), "unscorable": unscorable,
            "correct": round(c["correct"] / n, 4),
            "silent_errors": round(c["wrong"] / n, 4),     # ran, wrong result: nothing warns the user
            "visible_errors": round(c["error"] / n, 4),    # the query failed: the user sees it
            "by_difficulty": {d: {k: round(v / sum(cc.values()), 4) for k, v in cc.items()} for d, cc in by.items()},
            "median_seconds": sorted(r["seconds"] for r in rs)[len(rs) // 2] if rs else None}
-    (ROOT / "results" / f"baseline_{a.split}_scores.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    if TAG:
+        base = {r["question_id"]: r for r in map(json.loads, (ROOT / "results" / f"baseline_{a.split}.jsonl").read_text(encoding="utf-8").splitlines())}
+        both = [(base[r["question_id"]]["outcome"], r["outcome"]) for r in rs if r["question_id"] in base]
+        res["vs_main_baseline"] = {"main_correct": round(sum(b == "correct" for b, _ in both) / len(both), 4),
+                                   "fixed": sum(b != "correct" and g == "correct" for b, g in both),
+                                   "broken": sum(b == "correct" and g != "correct" for b, g in both)}
+    (ROOT / "results" / f"baseline{TAG}_{a.split}_scores.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
 
 
