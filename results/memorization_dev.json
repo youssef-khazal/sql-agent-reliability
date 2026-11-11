@@ -1,0 +1,60 @@
+{
+ "split": "dev",
+ "reference_style": {
+  "t1_alias": 0.793,
+  "cast_real": 0.165,
+  "iif": 0.071
+ },
+ "setups": {
+  "baseline": {
+   "queries": 266,
+   "identical_to_reference": 0.038,
+   "mean_similarity": 0.55,
+   "mean_similarity_when_correct": 0.649,
+   "similarity_above_0.9": 0.068,
+   "uses_t1_alias": 0.0,
+   "uses_cast_real": 0.041,
+   "uses_iif": 0.0
+  },
+  "baseline_coder": {
+   "queries": 266,
+   "identical_to_reference": 0.045,
+   "mean_similarity": 0.671,
+   "mean_similarity_when_correct": 0.778,
+   "similarity_above_0.9": 0.195,
+   "uses_t1_alias": 0.617,
+   "uses_cast_real": 0.128,
+   "uses_iif": 0.0
+  },
+  "baseline_think": {
+   "queries": 257,
+   "identical_to_reference": 0.051,
+   "mean_similarity": 0.584,
+   "mean_similarity_when_correct": 0.655,
+   "similarity_above_0.9": 0.078,
+   "uses_t1_alias": 0.0,
+   "uses_cast_real": 0.008,
+   "uses_iif": 0.0
+  },
+  "agent2": {
+   "queries": 266,
+   "identical_to_reference": 0.03,
+   "mean_similarity": 0.538,
+   "mean_similarity_when_correct": 0.645,
+   "similarity_above_0.9": 0.056,
+   "uses_t1_alias": 0.0,
+   "uses_cast_real": 0.03,
+   "uses_iif": 0.0
+  },
+  "agent2_coder": {
+   "queries": 263,
+   "identical_to_reference": 0.049,
+   "mean_similarity": 0.591,
+   "mean_similarity_when_correct": 0.741,
+   "similarity_above_0.9": 0.122,
+   "uses_t1_alias": 0.441,
+   "uses_cast_real": 0.118,
+   "uses_iif": 0.0
+  }
+ }
+}

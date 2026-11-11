@@ -1,4 +1,4 @@
-# Plan (draft of 10 November 2026, to discuss)
+# Plan (written 10 November 2026; state updated 11 November)
 
 ## The question
 When a local model answers a data question by writing SQL, how often is the answer wrong **without any
@@ -34,12 +34,12 @@ This question is an active research topic, so the project does **not** claim a n
 |---|---|---|---|
 | 0 | Benchmark unpacked, harness, scoring, check of the 498 reference queries (all run, all stable; the file lists two questions twice) | no | done |
 | 1 | One-shot baseline on the development databases | yes | done |
-| 2 | Agent loop with tools: look at values, run a query, fix errors, then answer (6 steps at most) | yes (about 45 min) | version 1 done; version 2 written, to run |
-| 3 | Confidence signals (5 attempts, self-judge, model-free features) and the abstention model | partly | data collected and analysed for version 1; to redo for version 2 |
+| 2 | Agent loop with tools: look at values, run a query, fix errors, then answer (6 steps at most) | yes (about 45 min) | done (versions 1 and 2) |
+| 3 | Confidence signals (5 attempts, self-judge, model-free features) and the abstention model | partly | done for the baseline and both versions |
 | 4 | Freeze, then one run on the test databases | yes | done (11 November): see REPORT.md |
-| 5 | Report, walkthrough, small demo | no | report written; walkthrough and demo to do |
-| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | to prepare |
-| 7 | Fuller reading of the benchmark's reference answers; independent audit | no | to do |
+| 5 | Report, walkthrough, small demo | no | report written (REPORT.md); walkthrough and demo to do |
+| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | done (11 November): REPORT.md section 7; the agent with reasoning mode is not run yet |
+| 7 | Fuller reading of the benchmark's reference answers; independent audit | no | first reading done (docs/benchmark_reading.md); larger sample and audit to do |
 
 ## Rules kept from the A/B project
 - Development and test data are separated before any result is seen (here: by database).
@@ -47,7 +47,9 @@ This question is an active research topic, so the project does **not** claim a n
 - Before publication, an independent audit of the whole project.
 - Wording stays honest about who did what and about what is new.
 
-## Results so far (development databases only, 266 questions, 10 November)
+## Results at the time of writing (development databases only, 266 questions, 10 November)
+Kept as written, before the test run. Final results are in REPORT.md.
+
 | | Correct | Wrong with no warning | Query failed |
 |---|---|---|---|
 | One-shot baseline | 38.3% | 45.5% | 16.2% |
