@@ -36,8 +36,10 @@ This question is an active research topic, so the project does **not** claim a n
 | 1 | One-shot baseline on the development databases | yes | done |
 | 2 | Agent loop with tools: look at values, run a query, fix errors, then answer (6 steps at most) | yes (about 45 min) | version 1 done; version 2 written, to run |
 | 3 | Confidence signals (5 attempts, self-judge, model-free features) and the abstention model | partly | data collected and analysed for version 1; to redo for version 2 |
-| 4 | Freeze, then one run on the test databases | yes | |
-| 5 | Report, walkthrough, small demo | no | |
+| 4 | Freeze, then one run on the test databases | yes | done (11 November): see REPORT.md |
+| 5 | Report, walkthrough, small demo | no | report written; walkthrough and demo to do |
+| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | to prepare |
+| 7 | Fuller reading of the benchmark's reference answers; independent audit | no | to do |
 
 ## Rules kept from the A/B project
 - Development and test data are separated before any result is seen (here: by database).
