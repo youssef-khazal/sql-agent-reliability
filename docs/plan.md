@@ -38,7 +38,7 @@ This question is an active research topic, so the project does **not** claim a n
 | 3 | Confidence signals (5 attempts, self-judge, model-free features) and the abstention model | partly | done for the baseline and both versions |
 | 4 | Freeze, then one run on the test databases | yes | done (11 November): see REPORT.md |
 | 5 | Report, walkthrough, small demo | no | report written (REPORT.md); walkthrough and demo to do |
-| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | done (11 November): REPORT.md section 7; the agent with reasoning mode is not run yet |
+| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | done (11-12 November): REPORT.md section 7, including the agent with reasoning mode (test databases) |
 | 7 | Fuller reading of the benchmark's reference answers; independent audit | no | first reading done (docs/benchmark_reading.md); larger sample and audit to do |
 
 ## Rules kept from the A/B project

@@ -20,13 +20,15 @@ opened, and the test was run once.
 | One-shot query | 38.5% | 42.4% | 19.0% |
 | Agent with tools | 47.6% | 42.0% | 10.0% |
 | One-shot query, reasoning mode (extension) | 55.8% | 37.7% | 6.5% |
+| Agent with tools, reasoning mode (extension) | 56.7% | 42.4% | 0.9% |
 
 - **Tools and reasoning raise accuracy, not reliability.** Many queries that used to fail now run and
-  return a wrong result, so more than one answer in three stays wrong with no warning.
+  return a wrong result. The strongest setup almost never fails visibly, and is silently wrong exactly
+  as often as the weakest (42.4%).
 - **Abstention works, at a price.** With a threshold fixed in advance, the agent answers 28% of the
   questions and 12.5% of those answers are wrong (8 of 64, 95% CI 5 to 22), against 47% when it answers
   everything. It costs six extra model calls per question.
-- **Four of five predictions held; one failed.** Both are reported.
+- **Predictions were committed before each run:** seven of nine held. The two that failed are reported.
 
 Full write-up, limits and what was not tried: **[REPORT.md](REPORT.md)**.
 

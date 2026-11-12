@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.db import ROOT, questions  # noqa: E402
 
-SETUPS = ["baseline", "baseline_coder", "baseline_think", "agent2", "agent2_coder"]
+SETUPS = ["baseline", "baseline_coder", "baseline_think", "agent2", "agent2_coder", "agent2_think"]
 
 
 def norm(sql: str) -> str:

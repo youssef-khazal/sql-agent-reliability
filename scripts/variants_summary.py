@@ -24,7 +24,7 @@ from sqlagent.db import ROOT  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_summary import ci, load, sign_test  # noqa: E402
 
-SETUPS = ["baseline", "agent2", "baseline_coder", "agent2_coder", "baseline_think"]
+SETUPS = ["baseline", "agent2", "baseline_coder", "agent2_coder", "baseline_think", "agent2_think"]
 KINDS = (("correct", "correct"), ("silent_errors", "wrong"), ("visible_errors", "error"))
 
 
@@ -63,10 +63,10 @@ def main() -> None:
                                               "gain_in_correct": round(float(np.mean(diff)), 3), "gain_ci95": ci(diff, rng),
                                               "sign_test_p": sign_test(fixed, broken),
                                               "change_in_silent_errors": round(float(np.mean(sil)), 3), "change_ci95": ci(sil, rng)}
-        for one, ag in (("baseline", "agent2"), ("baseline_coder", "agent2_coder")):   # tools against no tools, same model
+        for one, ag in (("baseline", "agent2"), ("baseline_coder", "agent2_coder"), ("baseline_think", "agent2_think")):   # tools against no tools, same model
             a, b = runs[one], runs[ag]
             common = [q for q in a if q in b]
-            if not common:
+            if not b or not common:
                 continue
             fixed = sum(a[q]["outcome"] != "correct" and b[q]["outcome"] == "correct" for q in common)
             broken = sum(a[q]["outcome"] == "correct" and b[q]["outcome"] != "correct" for q in common)

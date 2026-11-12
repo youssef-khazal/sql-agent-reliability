@@ -18,9 +18,10 @@ On five databases that were never used for development (231 questions from BIRD 
    answers by how likely they are to be right (AUROC 0.83 on the unseen databases). At a threshold fixed
    in advance, the agent answers 27.7% of the questions and 12.5% of those answers are wrong (8 of 64,
    CI 5 to 22), against 46.9% when it answers everything. It costs six extra model calls per question.
-4. **Stronger setups show the same pattern.** The model's reasoning mode reaches 55.8% correct, with
-   37.7% silent errors. More correct answers, and still more than one answer in three wrong with no
-   warning.
+4. **Stronger setups show the same pattern.** The strongest setup tested, the agent with the model's
+   reasoning mode, reaches 56.7% correct and almost never fails visibly (0.9%), but its silent errors
+   are exactly those of the plain one-shot query: 42.4%. Compared with that query it has 42 more correct
+   answers, 42 fewer failed queries, and the same 98 silent errors.
 
 The plan, the agent, the abstention model, its thresholds and five predictions were committed to git
 before the test databases were opened. Four predictions held and one failed. Both are reported.
@@ -136,14 +137,16 @@ answer about 20%, 30%, 40% and 50% of the questions, and frozen.
 | 4 | At the "20%" threshold, wrong answers at least 15 points below the rate for all answers | 12.5% against 46.9% | Yes |
 | 5 | That threshold answers between 10% and 35% of the questions | 27.7% | Yes |
 
-## 7. Extension: two stronger setups
+## 7. Extension: stronger setups
 
 After the main test, one further question was asked, with its own plan and two predictions committed
-before the runs ([docs/variants_plan.md](docs/variants_plan.md), `6e29322`): **does a stronger setup
-reduce the silent errors, or only the visible ones?** Prompts, agent and scoring are unchanged and nothing
-was tuned on these runs, so both halves of the benchmark are reported. Each setup was run once.
+before the runs ([docs/variants_plan.md](docs/variants_plan.md), `6e29322`, with an addendum for the
+agent with reasoning mode in `e9c3dfb`): **does a stronger setup reduce the silent errors, or only the
+visible ones?** Prompts, agent and scoring are unchanged and nothing was tuned on these runs, so both
+halves of the benchmark are reported where they were run. Each setup was run once.
 
-- **Reasoning mode:** the same Qwen3-8B, allowed to reason before it writes the query (one-shot).
+- **Reasoning mode:** the same Qwen3-8B, allowed to reason before it writes the query (one-shot, and as
+  agent version 2 on the test databases only, because of its running time).
 - **Code model:** Qwen2.5-Coder 7B, a model of similar size trained for code (one-shot, and as agent
   version 2).
 
@@ -151,15 +154,24 @@ was tuned on these runs, so both halves of the benchmark are reported. Each setu
 |---|---|---|---|---|---|
 | Qwen3-8B one-shot (main baseline) | 38.5% | 42.4% | 19.0% | 38.3 / 45.5 / 16.2 | 4 s |
 | Qwen3-8B agent version 2 (main) | 47.6% | 42.0% | 10.0% | 42.1 / 49.6 / 8.3 | 13 s |
-| Qwen3-8B one-shot, reasoning mode | **55.8%** (49-62) | 37.7% (32-44) | 6.5% (4-10) | 54.1 / 39.1 / 6.8 | 25 s |
+| Qwen3-8B one-shot, reasoning mode | 55.8% (49-62) | 37.7% (32-44) | 6.5% (4-10) | 54.1 / 39.1 / 6.8 | 25 s |
+| Qwen3-8B agent version 2, reasoning mode | **56.7%** (50-64) | 42.4% (36-49) | 0.9% (0-2) | not run | 49 s |
 | Qwen2.5-Coder 7B one-shot | 53.2% (47-59) | 28.1% (22-34) | 18.6% (14-24) | 48.5 / 39.1 / 12.4 | 3 s |
 | Qwen2.5-Coder 7B agent version 2 | 51.1% (45-58) | 39.4% (33-46) | 8.2% (5-12) | 37.6 / 51.1 / 10.2 | 14 s |
 
-**Reasoning mode gives the largest and most consistent gain:** +17.3 points on the test databases (CI
+**Reasoning mode, in one shot, gives the largest and most consistent gain:** +17.3 points on the test databases (CI
 11.7 to 22.9; 49 questions fixed, 9 broken) and +15.8 on the development databases. It corrects many
 silent errors (33 on the test side), but 21 of the 44 queries that used to fail now run and return a
 wrong result. Net change in silent errors: -4.8 points (CI -12.1 to +2.2). They remain at 38-39% on
 both halves.
+
+**Adding the tools to reasoning mode changes almost nothing in accuracy, and moves errors from visible to
+silent.** The agent with reasoning mode is correct on 56.7% of the test questions, 0.9 points above the
+reasoning one-shot run (19 fixed, 17 broken, CI -4.3 to +6.1). Its visible errors almost disappear (2
+questions in 231), but of the 15 queries that failed in the one-shot run, 8 now return a wrong result
+and 7 a correct one, and 16 correct answers become silently wrong. Its silent-error rate, 42.4%, is the
+same as the plain one-shot baseline's. This is the clearest instance of the pattern below. It took 4.8
+hours of GPU time, with a median of 49 s per question.
 
 **The code model's one-shot result is less consistent, and should be read with care.** It gains 14.7
 points on the test side and 10.2 on the development side. Its silent errors fall to 28.1% on the test
@@ -172,13 +184,18 @@ shows that they do not transfer unchanged to another model.
 
 **One pattern is common to every setup.** Whenever a change makes a failing query run, the new answer is
 wrong at least as often as it is right (18 wrong against 8 right for the Qwen3 agent, 21 against 16 for
-reasoning mode, 16 against 13 for the code-model agent, on the test databases). Removing visible errors
-is therefore not the same as removing errors: part of them become invisible.
+reasoning mode, 16 against 13 for the code-model agent, 8 against 7 for the agent added to reasoning
+mode, on the test databases). Removing visible errors is therefore not the same as removing errors:
+part of them become invisible.
 
 | # | Prediction for the extension | Result (test) | Held? |
 |---|---|---|---|
 | 1 | Both variants give more correct answers than the main baseline (38.5%) | 55.8% and 53.2% | Yes |
 | 2 | Silent errors stay above 30% for every variant | 37.7%, 39.4%, and 28.1% for the code model one-shot | **No** (fails for one of three) |
+| 3 | The agent with reasoning mode is within 5 points of the reasoning one-shot run (50.8% to 60.8%) | 56.7% | Yes |
+| 4 | Its silent errors stay above 35% | 42.4% | Yes |
+
+Predictions 3 and 4 were added, and committed, after the other variants were known and before this run.
 
 ### 7.1 Has the code model seen this benchmark?
 
@@ -192,13 +209,14 @@ queries have a recognisable style (tables renamed `T1`, `T2` in 84% of them).
 | Reference queries | 84% | | |
 | Qwen3-8B one-shot | 0% | 6.5% | 2.2% |
 | Qwen3-8B one-shot, reasoning mode | 0% | 5.4% | 2.7% |
+| Qwen3-8B agent version 2, reasoning mode | 0% | 4.8% | 2.2% |
 | Qwen3-8B agent version 2 | 0.4% | 4.8% | 2.2% |
 | Qwen2.5-Coder 7B one-shot | **39%** | **19%** | 5.6% |
 
 On the development databases the code model uses the `T1` style in 62% of its queries. This shows that
 the code model has learned the conventions of this family of benchmarks. It does not show that it
 memorised these particular questions, and it does not explain its whole gain. It is the reason its
-figures are reported as an upper bound and kept out of the headline. The reasoning-mode result shows no
+figures are reported as an upper bound and kept out of the headline. The reasoning-mode results show no
 such sign.
 
 ## 8. How reliable is the benchmark's "wrong"?
@@ -233,14 +251,15 @@ A reading of a larger sample is listed as future work; no figure in this report 
 
 The question is therefore not new. This project contributes a complete local system (no API, 8 GB GPU)
 measured on held-out databases with predictions registered in advance; the observation that tools and
-reasoning convert visible errors into silent ones; and the result that inexpensive signals, weak one by
+reasoning convert visible errors into silent ones, to the point where the strongest setup has no fewer
+silent errors than the weakest; and the result that inexpensive signals, weak one by
 one, reach a useful ranking when combined, without a large judge model.
 
 ## 10. What was not tried, and why
 
 | Not tried | Reason | Consequence for the conclusions |
 |---|---|---|
-| The agent with reasoning mode | Not run yet. With reasoning, a model call takes 25 s (median) to 38 s (mean) and the agent makes three to four calls per question: an estimated 9 to 12 hours of GPU time for the test databases alone. Planned as a separate run, with its predictions in [docs/variants_plan.md](docs/variants_plan.md) | Probably the strongest setup available on this hardware. Its accuracy and silent-error rate are unknown. |
+| The agent with reasoning mode on the development databases | About 5 hours of GPU time; nothing was to be tuned on it | Its result rests on the test databases only (231 questions). |
 | The abstention model on the stronger setups | It needs five extra attempts and one judgement per answer, for each setup (with reasoning mode, about 20 hours for all questions) | Abstention is demonstrated for Qwen3 without reasoning only. Whether it ranks the answers of a stronger setup equally well is untested. |
 | Using the five attempts to choose the answer (voting) | The attempts were used only as a signal, to keep the answer and its confidence separate | A voted answer might be more accurate. Published results suggest a small gain. |
 | Examples in the prompt; sending only the relevant tables | Standard accuracy techniques, outside the question asked here | Accuracy figures are those of a plain prompt, not the best obtainable. |
