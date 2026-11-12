@@ -2,6 +2,7 @@
 
     python scripts/fit_abstention.py --source agent2            # fit on the development databases
     python scripts/fit_abstention.py --source agent2 --apply    # frozen model on the test databases
+    python scripts/fit_abstention.py --source agent2_think --model agent2 --apply   # same frozen model, other answers
 
 A small logistic regression gives each answer a probability of being right, from the features of
 extract_features.py. On the development side it is judged honestly by leaving one database out at a
@@ -20,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from sqlagent.llm import TAG  # noqa: E402
 from sqlagent.db import ROOT, questions  # noqa: E402
 
 FEATURES = ["agreement", "attempts_distinct", "attempts_failed", "other_agrees", "judge", "empty", "has_null",
@@ -29,9 +31,9 @@ COVERAGES = [0.2, 0.3, 0.4, 0.5]
 
 
 def table(split: str, source: str):
-    feats = json.loads((ROOT / "results" / f"features_{split}.json").read_text())
+    feats = json.loads((ROOT / "results" / f"features{TAG}_{split}.json").read_text())
     rows = [f for f in feats.values() if f["source"] == source]
-    other = "baseline" if source != "baseline" else "agent"
+    other = "baseline" + TAG if source != "baseline" + TAG else "agent"   # the one-shot answer of the same setup
     sig = {f["question_id"]: f["signature"] for f in feats.values() if f["source"] == other}
     X = []
     for f in rows:
@@ -83,16 +85,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="agent2")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--model", default=None, help="with --apply: use the frozen model of another source (default: its own)")
     a = ap.parse_args()
-    path = ROOT / "results" / f"abstention_{a.source}.json"
+    path = ROOT / "results" / f"abstention_{a.source}{TAG}.json"
     if a.apply:
-        m = json.loads(path.read_text())
+        m = json.loads((ROOT / "results" / (f"abstention_{a.model}.json" if a.model else path.name)).read_text())
         X, y, _, total = table("test", a.source)
         p = predict(m, X)
-        res = {"source": a.source, "split": "test", "questions": total, "answers_that_ran": len(y),
+        res = {"source": a.source, "model_fitted_on": a.model or a.source, "split": "test", "questions": total, "answers_that_ran": len(y),
                "wrong_among_all_that_ran": round(float(1 - y.mean()), 3), "auroc": round(auroc(p, y), 3),
                "at_frozen_cutoffs": at_cutoffs(p, y, total, {k: v["cutoff"] for k, v in m["dev_leave_one_database_out"]["at_cutoffs"].items()})}
-        (ROOT / "results" / f"abstention_{a.source}_test.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+        (ROOT / "results" / (path.stem + (f"_with_{a.model}" if a.model else "") + "_test.json")).write_text(json.dumps(res, indent=1), encoding="utf-8")
         print(json.dumps(res, indent=1))
         return
     X, y, dbs, total = table("dev", a.source)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .llm import chat
+from .llm import chat, hint
 
 PROMPT = """You write SQLite queries. Here is the database:
 
@@ -18,7 +18,7 @@ Answer with JSON only: {{"sql": "<query>"}}"""
 
 
 def ask(q: dict, schema: str, temperature: float = 0.0, seed: int = 0, call=chat) -> str:
-    msg = [{"role": "user", "content": PROMPT.format(schema=schema, question=q["question"], evidence=q["evidence"] or "none")}]
+    msg = [{"role": "user", "content": PROMPT.format(schema=schema, question=q["question"], evidence=hint(q))}]
     for attempt in range(2):   # a stuck or cut-off reply must not stop the run
         try:
             return str(json.loads(call(msg, num_ctx=8192, temperature=temperature, seed=seed)).get("sql", "")).strip()

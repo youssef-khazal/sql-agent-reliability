@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 
 from .db import execute, schema_text
-from .llm import chat
+from .llm import chat, hint
 
 MAX_STEPS = 6
 SYSTEM = """You answer questions about a SQLite database by writing one final SQL query.
@@ -61,7 +61,7 @@ def run(question: dict, ask=chat, version: int = 1) -> dict:
     system = SYSTEM.format(max_steps=MAX_STEPS, schema=schema_text(db)) + (SYSTEM_V2_EXTRA if version >= 2 else "")
     objections = set()   # version 2: each objection to a final answer is raised once
     msgs = [{"role": "system", "content": system},
-            {"role": "user", "content": f"Question: {question['question']}\nHint: {question['evidence'] or 'none'}"}]
+            {"role": "user", "content": f"Question: {question['question']}\nHint: {hint(question)}"}]
     trace, last_ok = [], ""
     for step in range(MAX_STEPS):
         raw = ask(msgs)

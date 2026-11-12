@@ -40,3 +40,29 @@ Predictions:
 3. The agent with reasoning is within 5 points of the reasoning one-shot run (between 50.8% and 60.8%
    correct): with only 6.5% of queries failing, the tools have little left to repair.
 4. Its silent errors stay above 35%.
+
+## Addendum 2 (12 November 2026, written before the run): the frozen abstention model on the strongest setup
+
+Result known when this is written: the agent with reasoning mode (test databases) is correct 56.7%,
+silently wrong 42.4%, failed 0.9%; 229 of its answers ran, 42.8% of them wrong.
+
+Question: does the abstention model, **unchanged**, still separate right from wrong answers of the
+strongest setup? Nothing is refitted and the four cut-offs are those frozen in `results/abstention_agent2.json`.
+The signals are computed exactly as for the main agent, with the same inexpensive calls:
+- the five independent attempts are the ones already collected (Qwen3-8B, no reasoning, temperature 0.7);
+- the self-judgement is made by Qwen3-8B without reasoning, with the same prompt;
+- the other features are read from the answer and its trace.
+
+So the expensive model answers, and the checker stays cheap. This is a stricter test than refitting:
+the strongest setup takes fewer steps and fails less often, so some features shift.
+
+Commands (test databases only, once): `run_judge.py --source agent2_think --split test`,
+`extract_features.py --split test --sources agent2_think`,
+`fit_abstention.py --source agent2_think --model agent2 --apply`.
+
+Predictions:
+5. AUROC above 0.65.
+6. At the frozen "20%" cut-off, the share of wrong answers among those given is at least 15 points below
+   the share among all answers that ran (that is, at most 27.8%).
+7. That cut-off answers between 10% and 50% of the questions (wider than before: the answers are better,
+   so more of them may pass a cut-off set on weaker ones).

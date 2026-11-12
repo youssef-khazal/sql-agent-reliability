@@ -4,6 +4,7 @@ The model and its reasoning mode can be changed without touching the code, for t
   SQLAGENT_MODEL  Ollama model name (default qwen3:8b)
   SQLAGENT_THINK  1 = reasoning mode on (Qwen3 only; default off)
   SQLAGENT_TAG    text added to the names of the result files, so variants never overwrite the main runs
+  SQLAGENT_NOHINT 1 = the benchmark's hint is withheld from the model (default: given)
 """
 
 from __future__ import annotations
@@ -16,6 +17,12 @@ OLLAMA = "http://localhost:11434/api/chat"
 MODEL = os.environ.get("SQLAGENT_MODEL", "qwen3:8b")
 THINK = os.environ.get("SQLAGENT_THINK", "0") == "1"
 TAG = os.environ.get("SQLAGENT_TAG", "")
+NOHINT = os.environ.get("SQLAGENT_NOHINT", "0") == "1"
+
+
+def hint(q: dict) -> str:
+    """The hint shown to the model: the benchmark's, or none when it is withheld."""
+    return "none" if NOHINT else (q["evidence"] or "none")
 
 
 def chat(messages: list[dict], think: bool = False, json_format: bool = True, num_ctx: int = 8192,

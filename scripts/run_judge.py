@@ -6,7 +6,7 @@
 For each answer that ran, the model sees the question, the query and the first rows of its result, and
 says whether the query answers the question, with a confidence from 0 to 100. Published work finds that
 small models are weak judges of their own SQL; this measures it for this model.
-Writes results/judge_<source>_<split>.jsonl (resumable).
+Writes results/judge_<source><tag>_<split>.jsonl (resumable; the tag comes from SQLAGENT_TAG, empty by default).
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.agent import _show  # noqa: E402
 from sqlagent.db import ROOT, execute, questions, schema_text  # noqa: E402
-from sqlagent.llm import chat  # noqa: E402
+from sqlagent.llm import TAG, chat  # noqa: E402
 
 PROMPT = """You check SQL written by someone else. Database:
 
@@ -56,14 +56,14 @@ def judge(q: dict, sql: str, schema: str, call=chat) -> dict | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="baseline", choices=["baseline", "agent", "agent2"])
+    ap.add_argument("--source", default="baseline", choices=["baseline", "agent", "agent2", "agent2_think"])
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     a = ap.parse_args()
     src = ROOT / "results" / f"{a.source}_{a.split}.jsonl"
     if not src.exists():
         sys.exit(f"{src.name} not found: run the {a.source} first")
     answers = {r["question_id"]: r for r in map(json.loads, src.read_text(encoding="utf-8").splitlines())}
-    path = ROOT / "results" / f"judge_{a.source}_{a.split}.jsonl"
+    path = ROOT / "results" / f"judge_{a.source}{TAG}_{a.split}.jsonl"
     done = set()
     if path.exists():
         done = {json.loads(line)["question_id"] for line in path.read_text(encoding="utf-8").splitlines()}

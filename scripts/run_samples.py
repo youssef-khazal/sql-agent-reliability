@@ -6,7 +6,7 @@
 Each attempt uses temperature 0.7 and its own seed. For each one we keep the query, whether it is right,
 and a fingerprint of its result. When the attempts agree, is the answer more often right? That is the
 simplest confidence signal, and the reference point for the others.
-Writes results/samples_<split>.jsonl (resumable).
+Writes results/samples<tag>_<split>.jsonl (resumable; the tag comes from SQLAGENT_TAG, empty by default).
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.db import ROOT, execute, questions, schema_text  # noqa: E402
+from sqlagent.llm import TAG  # noqa: E402
 from sqlagent.oneshot import ask  # noqa: E402
 from sqlagent.scoring import outcome, signature  # noqa: E402
 
@@ -30,7 +31,7 @@ def main() -> None:
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     a = ap.parse_args()
     qs = questions(a.split)
-    path = ROOT / "results" / f"samples_{a.split}.jsonl"
+    path = ROOT / "results" / f"samples{TAG}_{a.split}.jsonl"
     path.parent.mkdir(exist_ok=True)
     done = set()
     if path.exists():

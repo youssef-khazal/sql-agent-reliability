@@ -5,7 +5,8 @@
 For the one-shot answer and the agent's answer of each question: the shape of the result (rows, columns,
 empty, NULLs, duplicate rows), the shape of the query (joins, DISTINCT, LIMIT, sub-queries, length), how
 much of the hint's wording the query uses, agreement with the five independent attempts, the model's own
-verdict, and what the agent did on the way. Resumable. Writes results/features_<split>.json.
+verdict, and what the agent did on the way. Resumable. Writes results/features<tag>_<split>.json
+(SQLAGENT_TAG picks matching attempts, verdicts and feature files, for the reasoning-mode version).
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.db import ROOT, execute, questions  # noqa: E402
+from sqlagent.llm import TAG  # noqa: E402
 from sqlagent.scoring import signature  # noqa: E402
 
 
@@ -53,11 +55,11 @@ def main() -> None:
     ap.add_argument("--sources", nargs="+", default=["baseline", "agent", "agent2"])
     a = ap.parse_args()
     split = a.split
-    path = ROOT / "results" / f"features_{split}.json"
+    path = ROOT / "results" / f"features{TAG}_{split}.json"
     out = json.loads(path.read_text()) if path.exists() else {}
-    samples = load(f"samples_{split}.jsonl")
+    samples = load(f"samples{TAG}_{split}.jsonl")
     for source in a.sources:
-        ans, judge = load(f"{source}_{split}.jsonl"), load(f"judge_{source}_{split}.jsonl")
+        ans, judge = load(f"{source}_{split}.jsonl"), load(f"judge_{source}{TAG}_{split}.jsonl")
         for q in questions(split):
             qid = q["question_id"]
             key = f"{source}:{qid}"
