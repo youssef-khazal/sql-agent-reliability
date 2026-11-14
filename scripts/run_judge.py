@@ -56,7 +56,7 @@ def judge(q: dict, sql: str, schema: str, call=chat) -> dict | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="baseline", choices=["baseline", "agent", "agent2", "agent2_think"])
+    ap.add_argument("--source", default="baseline")
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     a = ap.parse_args()
     src = ROOT / "results" / f"{a.source}_{a.split}.jsonl"

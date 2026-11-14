@@ -1,0 +1,229 @@
+{"question_id": 1149, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1150, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1152, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table: uses Patient table but should use Examination table for Diagnosis"}
+{"question_id": 1153, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query only retrieves laboratory test dates but does not answer the diagnosis question."}
+{"question_id": 1155, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1156, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: Uses Examination table but should use Laboratory table for coagulation parameters."}
+{"question_id": 1157, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1162, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1164, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1166, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the wrong table for symptoms and diagnosis"}
+{"question_id": 1168, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: uses Laboratory.Date but does not join with Patient correctly"}
+{"question_id": 1169, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value for female UA threshold"}
+{"question_id": 1171, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: the Examination Date is not the date of the patient's birth"}
+{"question_id": 1175, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table for HGB column"}
+{"question_id": 1179, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1185, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column"}
+{"question_id": 1187, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table: The query uses the Laboratory table, but the question refers to Examination data."}
+{"question_id": 1189, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1192, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1195, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1198, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1201, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: uses 'Diagnosis' column which may not be unique per patient"}
+{"question_id": 1205, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: UA is in Laboratory table but query uses Patient table for SEX"}
+{"question_id": 1208, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1209, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong column used for ALT; should be 'GPT' instead of 'GOT'."}
+{"question_id": 1220, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1225, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1227, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: uses Laboratory instead of Examination"}
+{"question_id": 1229, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1231, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1232, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1235, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: RBC is in Laboratory table but query uses wrong column name"}
+{"question_id": 1238, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1239, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: HCT is in Laboratory table but query uses Examination table"}
+{"question_id": 1241, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the Laboratory table but the PLT values are in the Patient table"}
+{"question_id": 1242, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition: Laboratory.ID references Patient.ID, but the join uses Patient.ID = Laboratory.ID"}
+{"question_id": 1243, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: uses Patient table but PT is in Laboratory table"}
+{"question_id": 1247, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1251, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1252, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1254, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1255, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table and column used for IgM level"}
+{"question_id": 1256, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: CRP is in Laboratory table, not Examination"}
+{"question_id": 1257, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1265, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: RNP is in Laboratory table but the query uses Examination table"}
+{"question_id": 1267, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table for SM column"}
+{"question_id": 1270, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1275, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table for CENTROMEA and SSB columns"}
+{"question_id": 1281, "db_id": "thrombosis_prediction", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1302, "db_id": "thrombosis_prediction", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1025, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1028, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1029, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1030, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1031, "db_id": "european_football_2", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query is missing the condition to filter players based on their current age."}
+{"question_id": 1032, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1035, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1036, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1037, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1039, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1040, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1042, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1044, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1048, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1057, "db_id": "european_football_2", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: 'country_id' does not exist in the Match table."}
+{"question_id": 1058, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1068, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1076, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1078, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1079, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1080, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1084, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1088, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1091, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1092, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1094, "db_id": "european_football_2", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong player_api_id values used for the players"}
+{"question_id": 1096, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1098, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1102, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1103, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1105, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1107, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1110, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1113, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1114, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1115, "db_id": "european_football_2", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Missing condition to ensure both players have attributes on the same date"}
+{"question_id": 1116, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1122, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1124, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1130, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1133, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1134, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1135, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1136, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1139, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1141, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1144, "db_id": "european_football_2", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1145, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1146, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1147, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1148, "db_id": "european_football_2", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 717, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 719, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 723, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 724, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 726, "db_id": "superhero", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query does not filter for 'Marvel Comics' correctly due to a missing condition on the publisher_name column."}
+{"question_id": 728, "db_id": "superhero", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 730, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 732, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 733, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 736, "db_id": "superhero", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table name (hero_attribute vs superhero_attribute)"}
+{"question_id": 737, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 738, "db_id": "superhero", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong table name: 'hero_attribute' should be 'hero_attribute'."}
+{"question_id": 739, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 740, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 743, "db_id": "superhero", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong join and filter value; uses publisher_id = 13 instead of publisher_name = 'Marvel Comics'"}
+{"question_id": 744, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 745, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 747, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 750, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 751, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 753, "db_id": "superhero", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition: should join with colour table using eye_colour_id, but the query incorrectly uses colour.id"}
+{"question_id": 758, "db_id": "superhero", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Joining with race is incorrect; the race table does not contain 'Human'."}
+{"question_id": 760, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 761, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 764, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 765, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 766, "db_id": "superhero", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query returns multiple rows with the same max attribute value, but does not ensure uniqueness."}
+{"question_id": 769, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 772, "db_id": "superhero", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 773, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 775, "db_id": "superhero", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 779, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 781, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 782, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 785, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 786, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 788, "db_id": "superhero", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition: publisher_name should be 'Marvel Comics' but the query does not filter for it correctly"}
+{"question_id": 790, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 791, "db_id": "superhero", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 792, "db_id": "superhero", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: hero_id = 5 is not linked to Abomination"}
+{"question_id": 794, "db_id": "superhero", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Multiple heroes have the same max speed value, but the query does not handle ties properly."}
+{"question_id": 796, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 797, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 798, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 800, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 801, "db_id": "superhero", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong filter values: 'Male' and 'Female' are swapped."}
+{"question_id": 806, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 819, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 822, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 824, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 825, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 829, "db_id": "superhero", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 531, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 532, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 533, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 539, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The title in the query does not match the actual title in the data"}
+{"question_id": 537, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 544, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 547, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 549, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 555, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 557, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 563, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 565, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 567, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 568, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 571, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 572, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 573, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 576, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not account for possible case sensitivity or extra spaces in the text"}
+{"question_id": 578, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 581, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The title in the WHERE clause has a question mark which is not part of the actual title"}
+{"question_id": 584, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table and column used; comments are in the comments table, not the postHistory table."}
+{"question_id": 586, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 587, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query incorrectly joins comments with posts and groups by post ID, leading to incorrect average view counts and incorrect comment associations."}
+{"question_id": 592, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 595, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: The query selects from 'users' but the question refers to 'postHistory' and 'posts' tables."}
+{"question_id": 598, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong formula for percentage difference"}
+{"question_id": 604, "db_id": "codebase_community", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong aggregation: AVG(UpVotes) is not the same as SUM(UpVotes)/COUNT(UserId)"}
+{"question_id": 629, "db_id": "codebase_community", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: CreationDate is DATE type, not DATETIME"}
+{"question_id": 633, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 634, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 637, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 639, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: Uses 'votes' table instead of 'posts' and incorrect column for tag name"}
+{"question_id": 640, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 665, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong column for year extraction"}
+{"question_id": 669, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 671, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'Date' column should be named 'Date' in the badges table, but the query uses 'Date' correctly."}
+{"question_id": 672, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 678, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 682, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Column name 'CreaionDate' is misspelled"}
+{"question_id": 683, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong column name 'CreaionDate' in posts table"}
+{"question_id": 685, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query uses p.Body instead of p.Title to find the post"}
+{"question_id": 687, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 694, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "PostId 7146 is not the one with the title 'Analysing wind data with R'"}
+{"question_id": 704, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 705, "db_id": "codebase_community", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 707, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 710, "db_id": "codebase_community", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 716, "db_id": "codebase_community", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join and missing table"}
+{"question_id": 89, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 92, "db_id": "financial", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 93, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 94, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 95, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: uses birth_date directly without considering district A11"}
+{"question_id": 98, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: 'date BETWEEN' should be 'loan.date BETWEEN'"}
+{"question_id": 99, "db_id": "financial", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong column used for account opening date"}
+{"question_id": 100, "db_id": "financial", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 112, "db_id": "financial", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query selects the district of the client, but the question asks for the district where the client opened her account, which requires joining with the account table."}
+{"question_id": 115, "db_id": "financial", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 116, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'balance' does not exist in 'trans' table"}
+{"question_id": 117, "db_id": "financial", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 118, "db_id": "financial", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The 'loan' table does not have a 'status' column named 'C'."}
+{"question_id": 125, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: status 'D' indicates loan is closed, not running"}
+{"question_id": 128, "db_id": "financial", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 136, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 137, "db_id": "financial", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 138, "db_id": "financial", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong district_id value used"}
+{"question_id": 129, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 145, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong operation type for credit card withdrawal"}
+{"question_id": 149, "db_id": "financial", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query uses 'disp.type' but the question refers to 'account type' which is not directly available in the tables."}
+{"question_id": 152, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 159, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition: should join on client_id, not account_id"}
+{"question_id": 168, "db_id": "financial", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 169, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query uses the 'loan' table but the question refers to 'amount' in the context of loans, which is correct. However, the query does not filter loans by year correctly and may"}
+{"question_id": 186, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join and missing link to frequency"}
+{"question_id": 189, "db_id": "financial", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong join and missing link to account"}
+{"question_id": 192, "db_id": "financial", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value for loan status"}

@@ -1,0 +1,130 @@
+{
+ "dev": {
+  "questions": 266,
+  "one_shot": {
+   "correct": {
+    "share": 0.541,
+    "ci95": [
+     0.481,
+     0.602
+    ]
+   },
+   "silent_errors": {
+    "share": 0.391,
+    "ci95": [
+     0.331,
+     0.451
+    ]
+   },
+   "visible_errors": {
+    "share": 0.068,
+    "ci95": [
+     0.038,
+     0.102
+    ]
+   }
+  },
+  "vote": {
+   "correct": {
+    "share": 0.568,
+    "ci95": [
+     0.508,
+     0.624
+    ]
+   },
+   "silent_errors": {
+    "share": 0.429,
+    "ci95": [
+     0.368,
+     0.489
+    ]
+   },
+   "visible_errors": {
+    "share": 0.004,
+    "ci95": [
+     0.0,
+     0.011
+    ]
+   }
+  },
+  "vote_vs_one_shot": {
+   "fixed": 16,
+   "broken": 9,
+   "gain_in_correct": 0.026,
+   "gain_ci95": [
+    -0.011,
+    0.064
+   ],
+   "sign_test_p": 0.2295,
+   "change_in_silent_errors": 0.038,
+   "change_ci95": [
+    0.004,
+    0.075
+   ]
+  }
+ },
+ "test": {
+  "questions": 231,
+  "one_shot": {
+   "correct": {
+    "share": 0.558,
+    "ci95": [
+     0.494,
+     0.623
+    ]
+   },
+   "silent_errors": {
+    "share": 0.377,
+    "ci95": [
+     0.312,
+     0.437
+    ]
+   },
+   "visible_errors": {
+    "share": 0.065,
+    "ci95": [
+     0.035,
+     0.1
+    ]
+   }
+  },
+  "vote": {
+   "correct": {
+    "share": 0.606,
+    "ci95": [
+     0.541,
+     0.667
+    ]
+   },
+   "silent_errors": {
+    "share": 0.394,
+    "ci95": [
+     0.329,
+     0.459
+    ]
+   },
+   "visible_errors": {
+    "share": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "vote_vs_one_shot": {
+   "fixed": 15,
+   "broken": 4,
+   "gain_in_correct": 0.048,
+   "gain_ci95": [
+    0.013,
+    0.082
+   ],
+   "sign_test_p": 0.0192,
+   "change_in_silent_errors": 0.017,
+   "change_ci95": [
+    -0.022,
+    0.056
+   ]
+  }
+ }
+}

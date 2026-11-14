@@ -1,0 +1,263 @@
+{"question_id": 1471, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1472, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1473, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1476, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1479, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1480, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1482, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query averages individual customer percentage changes instead of calculating the overall segment percentage change."}
+{"question_id": 1483, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1484, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1486, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1490, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Denominator counts yearmonth rows instead of distinct customers"}
+{"question_id": 1493, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Counts transaction rows instead of distinct customers"}
+{"question_id": 1498, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1500, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1501, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1505, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1506, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1507, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1509, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1514, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1515, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1521, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1524, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query attempts to retrieve gas station country instead of customer nationality, which is not available in the schema."}
+{"question_id": 1525, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1526, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not aggregate yearly consumption from yearmonth table, leading to incorrect calculation."}
+{"question_id": 1528, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1529, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 95.0, "problem": "Aggregates Amount instead of Amount * Price and uses incorrect Date format"}
+{"question_id": 1531, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Incorrect calculation of total spent and average price per item"}
+{"question_id": 1533, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1312, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 95.0, "problem": "The query assumes a specific major_id without linking to Angela Sanders' record through the member table."}
+{"question_id": 1317, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query uses a hardcoded event_id without verifying it corresponds to 'Women's Soccer' via the event table."}
+{"question_id": 1322, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1323, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Missing filter to exclude fundraiser events"}
+{"question_id": 1331, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1334, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1338, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query filters by expense_date but does not link expenses to the specific event via budget and event tables, potentially including unrelated expenses from other events on the same date."}
+{"question_id": 1339, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1340, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 90.0, "problem": "Assumes all events belong to Student_Club; no explicit filter for club membership"}
+{"question_id": 1344, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1346, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1350, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 50.0, "problem": ""}
+{"question_id": 1351, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1352, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1356, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1357, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1359, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1361, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1362, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1368, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1371, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query assumes a specific event_id without verifying it corresponds to 'Women's Soccer', which may be incorrect."}
+{"question_id": 1375, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1376, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1378, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1380, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1381, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1387, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query uses the attendance table instead of the budget table to find the budget manager."}
+{"question_id": 1389, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1390, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1392, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1394, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1398, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1399, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1401, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1403, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1404, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1405, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1409, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1410, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1411, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1422, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1426, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1427, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1432, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1435, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1457, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1460, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1464, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 846, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 847, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 850, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 854, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 857, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 859, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 861, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 862, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 865, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 866, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 95.0, "problem": "The query assumes a specific driverId without using the lap time or raceId conditions to find the correct driver."}
+{"question_id": 868, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 869, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 872, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 875, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 877, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 879, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 880, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Missing check for driver's full name (forename and surname)"}
+{"question_id": 881, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses a fixed raceId (460) without verifying it corresponds to '1983-07-16', which may be incorrect."}
+{"question_id": 884, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Hardcoded date instead of using MIN() to find earliest date"}
+{"question_id": 892, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 894, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 895, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 896, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 897, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 898, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 901, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 902, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses 'position' instead of 'number' for track number filter and may have incorrect driverId"}
+{"question_id": 904, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 95.0, "problem": "The query uses a hardcoded driverId (30) without verifying it corresponds to Michael Schumacher, missing a join with drivers table to correctly identify the driver."}
+{"question_id": 906, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query assumes driverId=1 is Lewis Hamilton without joining the drivers table to verify the full name."}
+{"question_id": 909, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 910, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 912, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 915, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 928, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Hardcoded raceId=41 without verifying it corresponds to 2007 Canadian Grand Prix"}
+{"question_id": 930, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 931, "db_id": "formula_1", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query uses a hardcoded raceId without filtering by the race name and year, which could lead to incorrect results if the raceId is not correctly associated with the 2009 Spanish Grand Prix."}
+{"question_id": 933, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 937, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 90.0, "problem": ""}
+{"question_id": 940, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 944, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Missing filter for non-null time and status check"}
+{"question_id": 945, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 948, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 950, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 951, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 954, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 955, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 959, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Hardcoded driverId instead of determining the champion via driverStandings"}
+{"question_id": 960, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 962, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 963, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 964, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 967, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 971, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 972, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 977, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 978, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 981, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 988, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 989, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 990, "db_id": "formula_1", "outcome": "correct", "says_correct": false, "confidence": 95.0, "problem": "The query assumes a hardcoded constructorId instead of joining tables to find the 2009 Singapore GP champion based on race and position data."}
+{"question_id": 994, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1001, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 1002, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1003, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1011, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query assumes a specific time value instead of finding the actual minimum lap time using MIN() function."}
+{"question_id": 1014, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses MIN on TEXT time column which may not correctly identify the fastest lap time; should use milliseconds for numeric comparison."}
+{"question_id": 340, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 341, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 344, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 345, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 346, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 347, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 349, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 50.0, "problem": ""}
+{"question_id": 352, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 356, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 358, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 366, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 50.0, "problem": ""}
+{"question_id": 368, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 371, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses INNER JOIN which excludes cards without foreign data entries, leading to incorrect denominator count."}
+{"question_id": 377, "db_id": "card_games", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query checks if subtypes is not exactly 'Angel', but the question requires subtypes that do not include 'Angel' as a subtype (even if combined with others)."}
+{"question_id": 379, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 383, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 391, "db_id": "card_games", "outcome": "correct", "says_correct": false, "confidence": 50.0, "problem": ""}
+{"question_id": 397, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 402, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong aggregation: groups by id instead of calculating overall percentage"}
+{"question_id": 405, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 407, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 50.0, "problem": ""}
+{"question_id": 408, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 409, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 412, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 414, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 415, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 416, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 422, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 424, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 427, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 440, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 459, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 462, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 90.0, "problem": ""}
+{"question_id": 465, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 466, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 468, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 469, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 472, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 473, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query uses incorrect set codes and does not link the card to its set."}
+{"question_id": 474, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 95.0, "problem": "The query incorrectly uses baseSetSize < 10 instead of baseSetSize < 100 as required by the question."}
+{"question_id": 477, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 479, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 480, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 483, "db_id": "card_games", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "The query selects foreign language card text instead of rulings text."}
+{"question_id": 484, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 486, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 487, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 518, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 522, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 528, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 529, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 530, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query misses checking legalities table for banned status"}
+{"question_id": 195, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 197, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 198, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Denominator counts atoms instead of molecules"}
+{"question_id": 200, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 201, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 206, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 207, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 208, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 212, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 213, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 90.0, "problem": ""}
+{"question_id": 215, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 218, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 219, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 220, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Missing LIMIT 3 to get top three elements"}
+{"question_id": 226, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 227, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 228, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 230, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 231, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 232, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 234, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 236, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 239, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 240, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 242, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 243, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 244, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 95.0, "problem": "The query selects a specific molecule_id without calculating double bonds count or comparing molecules"}
+{"question_id": 245, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 247, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 248, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query assumes specific bond_ids without verifying the bond_type is '#', missing the critical check to identify triple bonds."}
+{"question_id": 249, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 253, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 255, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 260, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 263, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 90.0, "problem": ""}
+{"question_id": 268, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 273, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 281, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 282, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 327, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 5, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 11, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 17, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 23, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly calculates the enrollment difference using ABS on individual values instead of the absolute difference between them."}
+{"question_id": 24, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 25, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly filters individual school's average math score instead of calculating the average of averages as hinted."}
+{"question_id": 26, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 90.0, "problem": "The query uses the wrong column name for free meal count (Ages 5-17 instead of 15-17), but the data might not have a specific column for 15-17."}
+{"question_id": 27, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 31, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 32, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 37, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 36, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 90.0, "problem": ""}
+{"question_id": 39, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 40, "db_id": "california_schools", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query directly selects a specific CDSCode without joining or filtering based on SAT scores or district name"}
+{"question_id": 41, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query lacks a mechanism to limit results to top 5 per county; it only sorts but doesn't filter to the top 5 schools in each county."}
+{"question_id": 45, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 46, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 47, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 48, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 50, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 95.0, "problem": ""}
+{"question_id": 62, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 72, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 77, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 79, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 82, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 90.0, "problem": ""}
+{"question_id": 83, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 95.0, "problem": "The query correctly answers the second part of the question about cities and school counts but does not address the first part about total schools with multiple provision types. However, the problem's"}
+{"question_id": 85, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 87, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}

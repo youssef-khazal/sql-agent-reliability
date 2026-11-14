@@ -69,14 +69,14 @@
     "broken": 25,
     "gain_in_correct": 0.038,
     "gain_ci95": [
-     -0.015,
-     0.09
+     -0.019,
+     0.094
     ],
     "sign_test_p": 0.2451,
     "change_in_silent_errors": 0.041,
     "change_ci95": [
-     -0.023,
-     0.105
+     -0.026,
+     0.109
     ],
     "moves": {
      "correct_to_correct": 77,
@@ -259,6 +259,269 @@
      "silent_to_silent": 70
     }
    }
+  },
+  "agent2_think": {
+   "questions": 191,
+   "correct": {
+    "share": 0.571,
+    "ci95": [
+     0.503,
+     0.644
+    ]
+   },
+   "silent_errors": {
+    "share": 0.424,
+    "ci95": [
+     0.356,
+     0.497
+    ]
+   },
+   "visible_errors": {
+    "share": 0.005,
+    "ci95": [
+     0.0,
+     0.016
+    ]
+   },
+   "median_seconds": 57.9,
+   "vs_main_baseline": {
+    "fixed": 41,
+    "broken": 10,
+    "gain_in_correct": 0.162,
+    "gain_ci95": [
+     0.094,
+     0.236
+    ],
+    "sign_test_p": 0.0,
+    "change_in_silent_errors": -0.031,
+    "change_ci95": [
+     -0.11,
+     0.052
+    ]
+   },
+   "vs_own_one_shot": {
+    "fixed": 15,
+    "broken": 17,
+    "gain_in_correct": -0.01,
+    "gain_ci95": [
+     -0.063,
+     0.047
+    ],
+    "sign_test_p": 0.8601,
+    "change_in_silent_errors": 0.068,
+    "change_ci95": [
+     0.005,
+     0.131
+    ],
+    "moves": {
+     "correct_to_correct": 94,
+     "correct_to_silent": 17,
+     "failed_to_correct": 4,
+     "failed_to_silent": 8,
+     "silent_to_correct": 11,
+     "silent_to_failed": 1,
+     "silent_to_silent": 56
+    }
+   }
+  },
+  "baseline_nohint": {
+   "questions": 266,
+   "correct": {
+    "share": 0.271,
+    "ci95": [
+     0.218,
+     0.323
+    ]
+   },
+   "silent_errors": {
+    "share": 0.624,
+    "ci95": [
+     0.568,
+     0.68
+    ]
+   },
+   "visible_errors": {
+    "share": 0.105,
+    "ci95": [
+     0.068,
+     0.143
+    ]
+   },
+   "median_seconds": 3.5,
+   "vs_main_baseline": {
+    "fixed": 14,
+    "broken": 44,
+    "gain_in_correct": -0.113,
+    "gain_ci95": [
+     -0.169,
+     -0.06
+    ],
+    "sign_test_p": 0.0001,
+    "change_in_silent_errors": 0.169,
+    "change_ci95": [
+     0.105,
+     0.233
+    ]
+   },
+   "vs_with_hint": {
+    "fixed": 14,
+    "broken": 44,
+    "gain_in_correct": -0.113,
+    "gain_ci95": [
+     -0.165,
+     -0.06
+    ],
+    "sign_test_p": 0.0001,
+    "change_in_silent_errors": 0.169,
+    "change_ci95": [
+     0.102,
+     0.229
+    ],
+    "moves": {
+     "correct_to_correct": 58,
+     "correct_to_failed": 3,
+     "correct_to_silent": 41,
+     "failed_to_correct": 4,
+     "failed_to_failed": 15,
+     "failed_to_silent": 24,
+     "silent_to_correct": 10,
+     "silent_to_failed": 10,
+     "silent_to_silent": 101
+    }
+   }
+  },
+  "agent2_nohint": {
+   "questions": 266,
+   "correct": {
+    "share": 0.32,
+    "ci95": [
+     0.267,
+     0.38
+    ]
+   },
+   "silent_errors": {
+    "share": 0.609,
+    "ci95": [
+     0.549,
+     0.665
+    ]
+   },
+   "visible_errors": {
+    "share": 0.068,
+    "ci95": [
+     0.038,
+     0.102
+    ]
+   },
+   "median_seconds": 10.4,
+   "vs_main_baseline": {
+    "fixed": 25,
+    "broken": 42,
+    "gain_in_correct": -0.064,
+    "gain_ci95": [
+     -0.124,
+     -0.004
+    ],
+    "sign_test_p": 0.0498,
+    "change_in_silent_errors": 0.154,
+    "change_ci95": [
+     0.086,
+     0.222
+    ]
+   },
+   "vs_with_hint": {
+    "fixed": 16,
+    "broken": 43,
+    "gain_in_correct": -0.102,
+    "gain_ci95": [
+     -0.158,
+     -0.049
+    ],
+    "sign_test_p": 0.0006,
+    "change_in_silent_errors": 0.113,
+    "change_ci95": [
+     0.049,
+     0.177
+    ],
+    "moves": {
+     "correct_to_correct": 69,
+     "correct_to_failed": 3,
+     "correct_to_silent": 40,
+     "failed_to_correct": 2,
+     "failed_to_failed": 8,
+     "failed_to_silent": 12,
+     "silent_to_correct": 14,
+     "silent_to_failed": 7,
+     "silent_to_no_answer": 1,
+     "silent_to_silent": 110
+    }
+   }
+  },
+  "baseline_think_nohint": {
+   "questions": 266,
+   "correct": {
+    "share": 0.44,
+    "ci95": [
+     0.38,
+     0.496
+    ]
+   },
+   "silent_errors": {
+    "share": 0.5,
+    "ci95": [
+     0.436,
+     0.56
+    ]
+   },
+   "visible_errors": {
+    "share": 0.06,
+    "ci95": [
+     0.034,
+     0.09
+    ]
+   },
+   "median_seconds": 35.5,
+   "vs_main_baseline": {
+    "fixed": 42,
+    "broken": 27,
+    "gain_in_correct": 0.056,
+    "gain_ci95": [
+     -0.004,
+     0.117
+    ],
+    "sign_test_p": 0.0912,
+    "change_in_silent_errors": 0.045,
+    "change_ci95": [
+     -0.019,
+     0.12
+    ]
+   },
+   "vs_with_hint": {
+    "fixed": 11,
+    "broken": 38,
+    "gain_in_correct": -0.102,
+    "gain_ci95": [
+     -0.15,
+     -0.049
+    ],
+    "sign_test_p": 0.0001,
+    "change_in_silent_errors": 0.109,
+    "change_ci95": [
+     0.056,
+     0.165
+    ],
+    "moves": {
+     "correct_to_correct": 106,
+     "correct_to_failed": 5,
+     "correct_to_silent": 33,
+     "failed_to_correct": 3,
+     "failed_to_failed": 2,
+     "failed_to_silent": 13,
+     "silent_to_correct": 8,
+     "silent_to_failed": 9,
+     "silent_to_silent": 87
+    }
+   }
   }
  },
  "test": {
@@ -267,15 +530,15 @@
    "correct": {
     "share": 0.385,
     "ci95": [
-     0.325,
+     0.32,
      0.446
     ]
    },
    "silent_errors": {
     "share": 0.424,
     "ci95": [
-     0.359,
-     0.485
+     0.364,
+     0.489
     ]
    },
    "visible_errors": {
@@ -293,14 +556,14 @@
     "share": 0.476,
     "ci95": [
      0.411,
-     0.541
+     0.537
     ]
    },
    "silent_errors": {
     "share": 0.42,
     "ci95": [
      0.355,
-     0.489
+     0.485
     ]
    },
    "visible_errors": {
@@ -317,7 +580,7 @@
     "gain_in_correct": 0.091,
     "gain_ci95": [
      0.039,
-     0.143
+     0.147
     ],
     "sign_test_p": 0.0019,
     "change_in_silent_errors": -0.004,
@@ -331,14 +594,14 @@
     "broken": 11,
     "gain_in_correct": 0.091,
     "gain_ci95": [
-     0.039,
+     0.035,
      0.147
     ],
     "sign_test_p": 0.0019,
     "change_in_silent_errors": -0.004,
     "change_ci95": [
      -0.065,
-     0.056
+     0.061
     ],
     "moves": {
      "correct_to_correct": 78,
@@ -359,15 +622,15 @@
    "correct": {
     "share": 0.532,
     "ci95": [
-     0.468,
+     0.472,
      0.593
     ]
    },
    "silent_errors": {
     "share": 0.281,
     "ci95": [
-     0.225,
-     0.342
+     0.221,
+     0.338
     ]
    },
    "visible_errors": {
@@ -383,13 +646,13 @@
     "broken": 13,
     "gain_in_correct": 0.147,
     "gain_ci95": [
-     0.087,
+     0.082,
      0.212
     ],
     "sign_test_p": 0.0,
     "change_in_silent_errors": -0.143,
     "change_ci95": [
-     -0.212,
+     -0.208,
      -0.074
     ],
     "moves": {
@@ -417,15 +680,15 @@
    "silent_errors": {
     "share": 0.394,
     "ci95": [
-     0.333,
-     0.455
+     0.329,
+     0.459
     ]
    },
    "visible_errors": {
     "share": 0.082,
     "ci95": [
      0.048,
-     0.117
+     0.121
     ]
    },
    "median_seconds": 14.3,
@@ -434,14 +697,14 @@
     "broken": 17,
     "gain_in_correct": 0.126,
     "gain_ci95": [
-     0.065,
+     0.061,
      0.19
     ],
     "sign_test_p": 0.0003,
     "change_in_silent_errors": -0.03,
     "change_ci95": [
-     -0.095,
-     0.043
+     -0.1,
+     0.039
     ]
    },
    "vs_own_one_shot": {
@@ -450,13 +713,13 @@
     "gain_in_correct": -0.022,
     "gain_ci95": [
      -0.074,
-     0.026
+     0.03
     ],
     "sign_test_p": 0.5224,
     "change_in_silent_errors": 0.113,
     "change_ci95": [
-     0.056,
-     0.169
+     0.061,
+     0.165
     ],
     "moves": {
      "correct_to_correct": 101,
@@ -487,14 +750,14 @@
     "share": 0.377,
     "ci95": [
      0.316,
-     0.442
+     0.437
     ]
    },
    "visible_errors": {
     "share": 0.065,
     "ci95": [
      0.035,
-     0.1
+     0.095
     ]
    },
    "median_seconds": 25.2,
@@ -503,14 +766,14 @@
     "broken": 9,
     "gain_in_correct": 0.173,
     "gain_ci95": [
-     0.117,
-     0.229
+     0.113,
+     0.238
     ],
     "sign_test_p": 0.0,
     "change_in_silent_errors": -0.048,
     "change_ci95": [
-     -0.121,
-     0.022
+     -0.117,
+     0.026
     ],
     "moves": {
      "correct_to_correct": 80,
@@ -530,15 +793,15 @@
    "correct": {
     "share": 0.567,
     "ci95": [
-     0.502,
-     0.636
+     0.506,
+     0.628
     ]
    },
    "silent_errors": {
     "share": 0.424,
     "ci95": [
-     0.359,
-     0.485
+     0.364,
+     0.489
     ]
    },
    "visible_errors": {
@@ -555,13 +818,13 @@
     "gain_in_correct": 0.182,
     "gain_ci95": [
      0.121,
-     0.242
+     0.247
     ],
     "sign_test_p": 0.0,
     "change_in_silent_errors": 0.0,
     "change_ci95": [
-     -0.069,
-     0.074
+     -0.074,
+     0.069
     ]
    },
    "vs_own_one_shot": {
@@ -569,7 +832,7 @@
     "broken": 17,
     "gain_in_correct": 0.009,
     "gain_ci95": [
-     -0.043,
+     -0.039,
      0.061
     ],
     "sign_test_p": 0.8679,
@@ -587,6 +850,205 @@
      "silent_to_correct": 12,
      "silent_to_failed": 1,
      "silent_to_silent": 74
+    }
+   }
+  },
+  "baseline_nohint": {
+   "questions": 231,
+   "correct": {
+    "share": 0.238,
+    "ci95": [
+     0.182,
+     0.29
+    ]
+   },
+   "silent_errors": {
+    "share": 0.645,
+    "ci95": [
+     0.584,
+     0.71
+    ]
+   },
+   "visible_errors": {
+    "share": 0.117,
+    "ci95": [
+     0.078,
+     0.16
+    ]
+   },
+   "median_seconds": 3.6,
+   "vs_main_baseline": {
+    "fixed": 11,
+    "broken": 45,
+    "gain_in_correct": -0.147,
+    "gain_ci95": [
+     -0.208,
+     -0.087
+    ],
+    "sign_test_p": 0.0,
+    "change_in_silent_errors": 0.221,
+    "change_ci95": [
+     0.147,
+     0.29
+    ]
+   },
+   "vs_with_hint": {
+    "fixed": 11,
+    "broken": 45,
+    "gain_in_correct": -0.147,
+    "gain_ci95": [
+     -0.208,
+     -0.082
+    ],
+    "sign_test_p": 0.0,
+    "change_in_silent_errors": 0.221,
+    "change_ci95": [
+     0.147,
+     0.29
+    ],
+    "moves": {
+     "correct_to_correct": 44,
+     "correct_to_failed": 4,
+     "correct_to_silent": 41,
+     "failed_to_correct": 3,
+     "failed_to_failed": 15,
+     "failed_to_silent": 26,
+     "silent_to_correct": 8,
+     "silent_to_failed": 8,
+     "silent_to_silent": 82
+    }
+   }
+  },
+  "agent2_nohint": {
+   "questions": 231,
+   "correct": {
+    "share": 0.338,
+    "ci95": [
+     0.277,
+     0.398
+    ]
+   },
+   "silent_errors": {
+    "share": 0.567,
+    "ci95": [
+     0.502,
+     0.636
+    ]
+   },
+   "visible_errors": {
+    "share": 0.095,
+    "ci95": [
+     0.056,
+     0.134
+    ]
+   },
+   "median_seconds": 10.6,
+   "vs_main_baseline": {
+    "fixed": 28,
+    "broken": 39,
+    "gain_in_correct": -0.048,
+    "gain_ci95": [
+     -0.117,
+     0.022
+    ],
+    "sign_test_p": 0.2215,
+    "change_in_silent_errors": 0.143,
+    "change_ci95": [
+     0.065,
+     0.217
+    ]
+   },
+   "vs_with_hint": {
+    "fixed": 13,
+    "broken": 45,
+    "gain_in_correct": -0.139,
+    "gain_ci95": [
+     -0.203,
+     -0.078
+    ],
+    "sign_test_p": 0.0,
+    "change_in_silent_errors": 0.147,
+    "change_ci95": [
+     0.078,
+     0.216
+    ],
+    "moves": {
+     "correct_to_correct": 65,
+     "correct_to_failed": 2,
+     "correct_to_silent": 43,
+     "failed_to_correct": 3,
+     "failed_to_failed": 9,
+     "failed_to_silent": 11,
+     "no_answer_to_failed": 1,
+     "silent_to_correct": 10,
+     "silent_to_failed": 10,
+     "silent_to_silent": 77
+    }
+   }
+  },
+  "baseline_think_nohint": {
+   "questions": 231,
+   "correct": {
+    "share": 0.416,
+    "ci95": [
+     0.351,
+     0.481
+    ]
+   },
+   "silent_errors": {
+    "share": 0.498,
+    "ci95": [
+     0.433,
+     0.563
+    ]
+   },
+   "visible_errors": {
+    "share": 0.087,
+    "ci95": [
+     0.052,
+     0.121
+    ]
+   },
+   "median_seconds": 32.9,
+   "vs_main_baseline": {
+    "fixed": 35,
+    "broken": 28,
+    "gain_in_correct": 0.03,
+    "gain_ci95": [
+     -0.035,
+     0.095
+    ],
+    "sign_test_p": 0.45,
+    "change_in_silent_errors": 0.074,
+    "change_ci95": [
+     -0.004,
+     0.143
+    ]
+   },
+   "vs_with_hint": {
+    "fixed": 14,
+    "broken": 47,
+    "gain_in_correct": -0.143,
+    "gain_ci95": [
+     -0.208,
+     -0.078
+    ],
+    "sign_test_p": 0.0,
+    "change_in_silent_errors": 0.121,
+    "change_ci95": [
+     0.052,
+     0.186
+    ],
+    "moves": {
+     "correct_to_correct": 82,
+     "correct_to_failed": 7,
+     "correct_to_silent": 40,
+     "failed_to_correct": 1,
+     "failed_to_failed": 5,
+     "failed_to_silent": 9,
+     "silent_to_correct": 13,
+     "silent_to_failed": 8,
+     "silent_to_silent": 66
     }
    }
   }

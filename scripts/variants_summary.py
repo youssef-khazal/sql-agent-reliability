@@ -24,7 +24,8 @@ from sqlagent.db import ROOT  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_summary import ci, load, sign_test  # noqa: E402
 
-SETUPS = ["baseline", "agent2", "baseline_coder", "agent2_coder", "baseline_think", "agent2_think"]
+SETUPS = ["baseline", "agent2", "baseline_coder", "agent2_coder", "baseline_think", "agent2_think",
+          "baseline_nohint", "agent2_nohint", "baseline_think_nohint"]
 KINDS = (("correct", "correct"), ("silent_errors", "wrong"), ("visible_errors", "error"))
 
 
@@ -77,6 +78,17 @@ def main() -> None:
                                           "sign_test_p": sign_test(fixed, broken),
                                           "change_in_silent_errors": round(float(np.mean(sil)), 3), "change_ci95": ci(sil, rng),
                                           "moves": moves(a, b, common)}
+        for s in [x for x in res if x.endswith("_nohint")]:   # the same setup with and without the hint
+            a, b = runs[s[:-len("_nohint")]], runs[s]
+            common = [q for q in a if q in b]
+            fixed = sum(a[q]["outcome"] != "correct" and b[q]["outcome"] == "correct" for q in common)
+            broken = sum(a[q]["outcome"] == "correct" and b[q]["outcome"] != "correct" for q in common)
+            diff = [(b[q]["outcome"] == "correct") - (a[q]["outcome"] == "correct") for q in common]
+            sil = [(b[q]["outcome"] == "wrong") - (a[q]["outcome"] == "wrong") for q in common]
+            res[s]["vs_with_hint"] = {"fixed": fixed, "broken": broken, "gain_in_correct": round(float(np.mean(diff)), 3),
+                                      "gain_ci95": ci(diff, rng), "sign_test_p": sign_test(fixed, broken),
+                                      "change_in_silent_errors": round(float(np.mean(sil)), 3), "change_ci95": ci(sil, rng),
+                                      "moves": moves(a, b, common)}
         for s in ("baseline_coder", "baseline_think"):
             if s in res:
                 res[s]["vs_main_baseline"]["moves"] = moves(runs["baseline"], runs[s], [q for q in runs["baseline"] if q in runs[s]])
