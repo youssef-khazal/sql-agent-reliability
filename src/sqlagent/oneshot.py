@@ -23,5 +23,7 @@ def ask(q: dict, schema: str, temperature: float = 0.0, seed: int = 0, call=chat
         try:
             return str(json.loads(call(msg, num_ctx=8192, temperature=temperature, seed=seed)).get("sql", "")).strip()
         except Exception as e:
+            if "refused" in str(e).lower():   # Ollama is not running: stop instead of saving empty answers
+                raise RuntimeError("Ollama is not reachable: start it, then run the same command again") from e
             print(f"  model call failed ({type(e).__name__}), attempt {attempt + 1}")
     return ""
