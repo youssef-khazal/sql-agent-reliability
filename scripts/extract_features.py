@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.db import ROOT, execute, questions  # noqa: E402
-from sqlagent.llm import TAG  # noqa: E402
+from sqlagent.llm import TAG, hint  # noqa: E402
 from sqlagent.scoring import signature  # noqa: E402
 
 
@@ -39,7 +39,7 @@ def describe(q: dict, sql: str) -> dict:
     res = execute(q["db_id"], sql, timeout=30)
     rows = res["rows"] if res["ok"] else []
     low = sql.lower()
-    terms = hint_terms(q["evidence"])
+    terms = hint_terms(hint(q))   # without the hint (SQLAGENT_NOHINT=1) there is nothing to match
     return {"signature": signature(res), "rows": len(rows), "columns": len(res["columns"]) if res["ok"] else 0,
             "empty": len(rows) == 0, "has_null": any(v is None for r in rows[:2000] for v in r),
             "has_duplicates": len(set(rows)) < len(rows), "single_value": len(rows) == 1 and len(rows[0]) == 1,

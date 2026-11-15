@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sqlagent.agent import _show  # noqa: E402
 from sqlagent.db import ROOT, execute, questions, schema_text  # noqa: E402
-from sqlagent.llm import TAG, chat  # noqa: E402
+from sqlagent.llm import TAG, chat, hint  # noqa: E402
 
 PROMPT = """You check SQL written by someone else. Database:
 
@@ -42,7 +42,7 @@ Answer with JSON only: {{"correct": true or false, "confidence": <0 to 100, how 
 
 def judge(q: dict, sql: str, schema: str, call=chat) -> dict | None:
     res = execute(q["db_id"], sql, timeout=20)
-    msg = [{"role": "user", "content": PROMPT.format(schema=schema, question=q["question"], evidence=q["evidence"] or "none",
+    msg = [{"role": "user", "content": PROMPT.format(schema=schema, question=q["question"], evidence=hint(q),
                                                      sql=sql, result=_show(res))}]
     for attempt in range(2):
         try:
