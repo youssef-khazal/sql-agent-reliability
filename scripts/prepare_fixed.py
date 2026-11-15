@@ -73,8 +73,11 @@ def main() -> None:
                 if qid not in keep:
                     continue
                 g = gold(fixed[qid])
-                if kind == "answers":
-                    r["outcome"] = outcome(pred(r["db_id"], r["sql"]), g)
+                if kind == "answers":   # a one-shot run without a query counts as a visible error, as in the original files
+                    p = pred(r["db_id"], r["sql"])
+                    if p is None and not src.startswith("agent"):
+                        p = {"ok": False, "error": "no query returned"}
+                    r["outcome"] = outcome(p, g)
                 elif kind == "samples":
                     for a in r["attempts"]:
                         a["outcome"] = outcome(pred(r["db_id"], a["sql"]), g)

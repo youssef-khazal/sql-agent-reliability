@@ -25,7 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_summary import ci, load, sign_test  # noqa: E402
 
 SETUPS = ["baseline", "agent2", "baseline_coder", "agent2_coder", "baseline_think", "agent2_think",
-          "baseline_nohint", "agent2_nohint", "baseline_think_nohint"]
+          "baseline_nohint", "agent2_nohint", "baseline_think_nohint",
+          "baseline_desc", "agent2_desc", "baseline_desc_nohint", "agent2_desc_nohint", "baseline_think_desc_nohint"]
 KINDS = (("correct", "correct"), ("silent_errors", "wrong"), ("visible_errors", "error"))
 
 
@@ -78,7 +79,7 @@ def main() -> None:
                                           "sign_test_p": sign_test(fixed, broken),
                                           "change_in_silent_errors": round(float(np.mean(sil)), 3), "change_ci95": ci(sil, rng),
                                           "moves": moves(a, b, common)}
-        for s in [x for x in res if x.endswith("_nohint")]:   # the same setup with and without the hint
+        for s in [x for x in res if x.endswith("_nohint") and x[:-len("_nohint")] in res]:   # the same setup with and without the hint
             a, b = runs[s[:-len("_nohint")]], runs[s]
             common = [q for q in a if q in b]
             fixed = sum(a[q]["outcome"] != "correct" and b[q]["outcome"] == "correct" for q in common)
@@ -89,6 +90,14 @@ def main() -> None:
                                       "gain_ci95": ci(diff, rng), "sign_test_p": sign_test(fixed, broken),
                                       "change_in_silent_errors": round(float(np.mean(sil)), 3), "change_ci95": ci(sil, rng),
                                       "moves": moves(a, b, common)}
+        for s in [x for x in res if "_desc" in x]:   # the same setup with and without the data dictionary
+            a, b = runs[s.replace("_desc", "")], runs[s]
+            common = [q for q in a if q in b]
+            diff = [(b[q]["outcome"] == "correct") - (a[q]["outcome"] == "correct") for q in common]
+            sil = [(b[q]["outcome"] == "wrong") - (a[q]["outcome"] == "wrong") for q in common]
+            res[s]["vs_without_dictionary"] = {"gain_in_correct": round(float(np.mean(diff)), 3), "gain_ci95": ci(diff, rng),
+                                               "change_in_silent_errors": round(float(np.mean(sil)), 3), "change_ci95": ci(sil, rng),
+                                               "moves": moves(a, b, common)}
         for s in ("baseline_coder", "baseline_think"):
             if s in res:
                 res[s]["vs_main_baseline"]["moves"] = moves(runs["baseline"], runs[s], [q for q in runs["baseline"] if q in runs[s]])
