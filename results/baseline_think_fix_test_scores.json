@@ -7,13 +7,12 @@
  "unscorable": 1,
  "correct": 0.6797,
  "silent_errors": 0.2727,
- "visible_errors": 0.026,
+ "visible_errors": 0.0476,
  "by_difficulty": {
   "moderate": {
    "wrong": 0.2893,
    "correct": 0.6612,
-   "no_answer": 0.0248,
-   "error": 0.0248
+   "error": 0.0496
   },
   "simple": {
    "correct": 0.8644,
@@ -22,8 +21,7 @@
   "challenging": {
    "wrong": 0.3846,
    "correct": 0.5,
-   "error": 0.0577,
-   "no_answer": 0.0385,
+   "error": 0.0962,
    "unscorable": 0.0192
   }
  },
