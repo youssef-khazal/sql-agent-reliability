@@ -34,3 +34,10 @@ the hint. The question ids and queries are in `results/confident_wrong.json`.
 It shows that part of the measured error among confident answers comes from the benchmark, not from the
 agent. It does not give a corrected error rate: the sample is 17 answers, read by one reader. A reading
 of a larger, random sample (including answers scored as correct, which can also be wrong) is future work.
+
+## Added 16 November: the corrected answer key
+
+The corrected reference queries of Jin et al. (VLDB 2026, Arcwise-Plat-SQL) were added to the project on
+14 November (REPORT.md section 6). Of the 8 test answers above, 4 are scored correct under the corrected
+key: 1251 and 672 (reference corrected, the stored answer is now right), and 533 and 1133 (question or hint
+rewritten, answered again, now right). The other four (1039, 89, 775, 584) remain wrong.

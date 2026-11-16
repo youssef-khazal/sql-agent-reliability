@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the Database · sql-agent-reliability</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --paper: #f2f4f7; --sheet: #ffffff; --ink: #18202e; --muted: #5a6475; --rule: #d6dbe3;
+  --stamp: #2a47c9; --stamp-soft: rgba(42,71,201,.09); --ochre: #a86a00; --ochre-soft: rgba(168,106,0,.12);
+  --good: #23784b; --bad: #b0332b; --bad-soft: rgba(176,51,43,.10); --good-soft: rgba(35,120,75,.10);
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --paper: #10141b; --sheet: #171d27; --ink: #e5e9f0; --muted: #9aa4b5; --rule: #2a3242;
+  --stamp: #8ea2ff; --stamp-soft: rgba(142,162,255,.12); --ochre: #e0a640; --ochre-soft: rgba(224,166,64,.14);
+  --good: #5cc98d; --bad: #ef7b72; --bad-soft: rgba(239,123,114,.12); --good-soft: rgba(92,201,141,.12); color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
+header { border-bottom: 1px solid var(--rule); background: var(--sheet); }
+.bar { max-width: 1280px; margin: 0 auto; padding: 14px 20px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.bar h1 { font: 800 22px var(--display); font-stretch: 85%; margin: 0; }
+.bar .sub { color: var(--muted); font-size: 13.5px; }
+main { max-width: 1280px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.lbl { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select, textarea, input { width: 100%; font: 15px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 10px; }
+textarea { min-height: 84px; resize: vertical; }
+button.go { font: 700 15px var(--body); background: var(--stamp); color: var(--sheet); border: 0; border-radius: 6px; padding: 11px; cursor: pointer; }
+button.go:disabled { opacity: .5; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 12px var(--mono); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+.examples { display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.examples button { text-align: left; font: 13.5px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.examples button:hover { border-color: var(--stamp); }
+.note { font-size: 13px; color: var(--muted); }
+.flow { display: grid; gap: 10px; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.card .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 3px; background: var(--stamp-soft); color: var(--stamp); text-transform: uppercase; letter-spacing: .05em; }
+.tag.g { background: var(--good-soft); color: var(--good); } .tag.r { background: var(--bad-soft); color: var(--bad); } .tag.o { background: var(--ochre-soft); color: var(--ochre); }
+pre { margin: 0; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; background: var(--paper); border-radius: 5px; padding: 8px 10px; }
+.obs { font: 12.5px/1.5 var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13.5px; }
+th, td { border-bottom: 1px solid var(--rule); padding: 5px 10px; text-align: left; }
+th { font: 600 12px var(--mono); color: var(--muted); }
+.phase { font-size: 13.5px; color: var(--stamp); display: flex; gap: 8px; align-items: center; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--stamp); animation: p 1s infinite alternate; }
+@keyframes p { from { opacity: .3 } to { opacity: 1 } }
+.verdict { border: 2px solid var(--rule); border-radius: 10px; padding: 16px; background: var(--sheet); display: grid; gap: 12px; }
+.verdict.ok { border-color: var(--good); } .verdict.no { border-color: var(--ochre); }
+.verdict .big { font: 800 24px var(--display); font-stretch: 85%; }
+.meter { position: relative; height: 12px; border-radius: 6px; background: var(--paper); border: 1px solid var(--rule); }
+.meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--stamp); }
+.meter .cut { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+ul.clues { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.empty-state { color: var(--muted); padding: 30px 10px; text-align: center; }
+.err { color: var(--bad); font-weight: 600; }
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>Ask the database</h1><span class="sub">A local AI (Qwen3-8B) writes the SQL, checks it, and decides whether to answer or say "not sure". Same agent and checker as the project report.</span></div></header>
+<main>
+  <aside class="panel">
+    <div><div class="lbl">Database</div><select id="db"></select></div>
+    <div><div class="lbl">Tables</div><div class="chips" id="tables"></div></div>
+    <div><div class="lbl">Example questions from the benchmark</div><div class="examples" id="examples"></div>
+      <p class="note">Examples come with the benchmark's correct answer, so the page can also tell you whether the AI was right.</p></div>
+    <div><div class="lbl">Your question</div><textarea id="q" placeholder="e.g. How many accounts were opened in 1995?"></textarea></div>
+    <div><div class="lbl">Hint (optional)</div><input id="hint" placeholder="Leave empty, as a real user would">
+      <p class="note">With a hint the checker fitted with hints is used; without, the one fitted without hints.</p></div>
+    <button class="go" id="go">Ask</button>
+  </aside>
+  <section class="flow" id="out"><div class="empty-state">Choose a database, pick an example or type a question, and press Ask.<br>One question takes about a minute: the agent, then five extra attempts and a self-check.</div></section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let DBS = [], exampleId = null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tableHTML(r) {
+  if (!r.ok) return `<div class="err">Error: ${esc(r.error)}</div>`;
+  if (!r.rows.length) return `<div class="note">The query returned no rows.</div>`;
+  const head = r.columns.map(c => `<th>${esc(c)}</th>`).join("");
+  const body = r.rows.map(row => `<tr>${row.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+  const more = r.total > r.rows.length ? `<div class="note">${r.total} rows in total; first ${r.rows.length} shown.</div>` : "";
+  return `<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${more}`;
+}
+function selectDb(id) {
+  const d = DBS.find(x => x.id === id);
+  $("#tables").innerHTML = d.tables.map(t => `<span class="chip">${esc(t)}</span>`).join("");
+  $("#examples").innerHTML = d.examples.map(e => `<button data-id="${e.id}">${esc(e.question)}</button>`).join("");
+  $("#examples").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const e = d.examples.find(x => String(x.id) === b.dataset.id);
+    $("#q").value = e.question; $("#hint").value = e.hint; exampleId = e.id;
+  });
+  exampleId = null;
+}
+fetch("/api/databases").then(r => r.json()).then(d => {
+  DBS = d;
+  $("#db").innerHTML = ["development", "test"].map(h => `<optgroup label="${h === "test" ? "Test databases (never used for tuning)" : "Development databases"}">` +
+    d.filter(x => x.half === h).map(x => `<option value="${x.id}">${x.id.replaceAll("_", " ")}</option>`).join("") + `</optgroup>`).join("");
+  $("#db").onchange = e => selectDb(e.target.value);
+  selectDb(d[0].id);
+});
+$("#q").oninput = () => { exampleId = null; };
+function add(html) { const div = document.createElement("div"); div.innerHTML = html; const el = div.firstElementChild; $("#out").appendChild(el); return el; }
+let phaseEl = null;
+function phase(text) { if (!phaseEl) phaseEl = add(`<div class="phase"><span class="dot"></span><span></span></div>`); phaseEl.lastElementChild.textContent = text; $("#out").appendChild(phaseEl); }
+const STEP = {
+  values: e => `<div class="card"><div class="head"><span class="tag">look up values</span><span class="note">${esc(e.table)}.${esc(e.column)} containing "${esc(e.contains)}"</span></div><div class="obs">${esc(e.observation)}</div></div>`,
+  query: e => `<div class="card"><div class="head"><span class="tag">trial query</span></div><pre>${esc(e.sql)}</pre><div class="obs">${esc(e.observation)}</div></div>`,
+  objection: e => `<div class="card"><div class="head"><span class="tag o">sent back</span><span class="note">a version 2 rule refused this final query once</span></div><pre>${esc(e.sql)}</pre><div class="obs">${esc(e.observation)}</div></div>`,
+  answer: e => `<div class="card"><div class="head"><span class="tag g">final query</span></div><pre>${esc(e.sql)}</pre></div>`,
+  invalid: e => `<div class="card"><div class="head"><span class="tag r">unreadable reply</span></div><div class="obs">${esc(e.observation)}</div></div>`,
+  fallback: e => `<div class="card"><div class="head"><span class="tag o">out of steps</span><span class="note">the last query that returned rows is used</span></div><pre>${esc(e.sql)}</pre></div>`,
+};
+function handle(e) {
+  if (e.type === "phase") phase(e.text);
+  else if (e.type === "attempt") phase(`Checking: attempt ${e.n} of 5 done`);
+  else if (e.type === "step") add(STEP[e.action](e));
+  else if (e.type === "final") add(`<div class="card"><div class="head"><span class="tag">answer</span><span class="note">${e.steps ?? "?"} step(s)</span></div>${tableHTML(e.result)}</div>`);
+  else if (e.type === "reference") {
+    const t = {correct: ["g", "correct"], wrong: ["r", "silent error"], error: ["r", "visible error"], no_answer: ["r", "no answer"], unscorable: ["o", "unscorable"]}[e.outcome] || ["o", e.outcome];
+    add(`<div class="card"><div class="head"><span class="tag ${t[0]}">${t[1]}</span><span class="note">${e.key === "corrected" ? "compared with the corrected reference query (Arcwise-Plat-SQL, 2026)" : "compared with the benchmark's reference query (original answer key)"}</span></div><pre>${esc(e.sql)}</pre>${tableHTML(e.result)}</div>`);
+  } else if (e.type === "checker") {
+    if (e.p == null) { add(`<div class="verdict no"><div class="big">Not sure</div><div>${esc(e.reason)}</div></div>`); return; }
+    const ok = e.decision === "answer";
+    const clues = Object.values(e.clues).map(c => `<li>${esc(c)}</li>`).join("");
+    add(`<div class="verdict ${ok ? "ok" : "no"}">
+      <div class="big">${ok ? "Answer" : "Not sure: please check with a person"}</div>
+      <div>Estimated chance this answer is right: <b>${Math.round(e.p * 100)}%</b>. The system answers above <b>${Math.round(e.threshold * 100)}%</b> (the strictest frozen threshold, model ${esc(e.model)}).</div>
+      <div class="meter"><div class="fill" style="width:${e.p * 100}%"></div><div class="cut" style="left:${e.threshold * 100}%"></div></div>
+      <div><div class="lbl">The clues</div><ul class="clues">${clues}</ul></div>
+      <div class="note">On the development databases, about ${Math.round(e.expected_wrong * 100)}% of the answers above this threshold were still wrong. The checker lowers the risk; it does not remove it.</div>
+    </div>`);
+  } else if (e.type === "error") add(`<div class="card err">${esc(e.text)}</div>`);
+  else if (e.type === "done" && phaseEl) { phaseEl.remove(); phaseEl = null; }
+}
+$("#go").onclick = async () => {
+  const body = {db: $("#db").value, question: $("#q").value, hint: $("#hint").value, example: exampleId};
+  if (!body.question.trim()) return;
+  $("#out").innerHTML = ""; phaseEl = null; $("#go").disabled = true;
+  add(`<div class="card"><div class="head"><span class="tag">question</span><span class="note">${esc(body.db)}</span></div><div><b>${esc(body.question)}</b></div>${body.hint ? `<div class="note">Hint: ${esc(body.hint)}</div>` : `<div class="note">No hint</div>`}</div>`);
+  try {
+    const r = await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    if (!r.ok) { handle({type: "error", text: (await r.json()).error}); return; }
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const {value, done} = await reader.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i; while ((i = buf.indexOf("\n")) >= 0) { const line = buf.slice(0, i); buf = buf.slice(i + 1); if (line.trim()) handle(JSON.parse(line)); }
+    }
+  } catch (err) { handle({type: "error", text: "The demo server stopped. Is scripts/demo.py still running?"}); }
+  finally { $("#go").disabled = false; if (phaseEl) { phaseEl.remove(); phaseEl = null; } }
+};
+</script>
+</body>
+</html>

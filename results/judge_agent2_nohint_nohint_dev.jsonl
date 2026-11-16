@@ -1,0 +1,247 @@
+{"question_id": 1471, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1472, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong aggregation: MIN() returns the smallest value, but the question asks for the customer with the least consumption."}
+{"question_id": 1473, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "yearmonth.Date is not in the correct format for 2013"}
+{"question_id": 1476, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1479, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: The 'yearmonth' table does not have a 'Consumption' column in CZK, it's in unknown currency."}
+{"question_id": 1480, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1481, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: Uses 'yearmonth' table which does not represent annual average consumption."}
+{"question_id": 1482, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'yearmonth' does not have 'Consumption2013' or 'Consumption2012' columns"}
+{"question_id": 1483, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1484, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1486, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: The query uses the customers table, but the question is about payments, which are in the transactions_1k table."}
+{"question_id": 1490, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'yearmonth' does not have a 'Consumption' column for customers directly."}
+{"question_id": 1493, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1498, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1500, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Date format mismatch in WHERE clause"}
+{"question_id": 1501, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Date format mismatch"}
+{"question_id": 1505, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1506, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1507, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1509, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1514, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1515, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value for Date"}
+{"question_id": 1521, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1524, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'Currency' does not represent nationality"}
+{"question_id": 1525, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'Currency' is not in 'customers' table"}
+{"question_id": 1528, "db_id": "debit_card_specializing", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1529, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition and missing link to gasstations"}
+{"question_id": 1531, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1533, "db_id": "debit_card_specializing", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column"}
+{"question_id": 1312, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1317, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1322, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1323, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition and missing filter for event type"}
+{"question_id": 1331, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: 'Fundraising' is not the source for Vice President's funds."}
+{"question_id": 1334, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1338, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1339, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1344, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1346, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1351, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1352, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1356, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1357, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1361, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1362, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong filter value: 'Orange County' is a county, not a state."}
+{"question_id": 1368, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1371, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1375, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1376, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1378, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1380, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1381, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1387, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join and filter conditions"}
+{"question_id": 1392, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1394, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1398, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1399, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1401, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1403, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query compares remaining budget, not actual event cost"}
+{"question_id": 1404, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1405, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1409, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1410, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1411, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1422, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1426, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "No major named 'Environmental Engineering' exists in the data"}
+{"question_id": 1427, "db_id": "student_club", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1432, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query should check for income from 'Student_Club' but uses 'source = 'Student_Club'' which is not a valid column."}
+{"question_id": 1435, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1457, "db_id": "student_club", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly uses the expense table's cost column instead of the budget table's spent or amount columns."}
+{"question_id": 1460, "db_id": "student_club", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query filters for incorrect expense descriptions (water, cookies, chips) instead of veggie tray and supplies."}
+{"question_id": 1464, "db_id": "student_club", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 846, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 847, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 850, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 854, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the wrong filter value; it should look for 'Australian Grand Prix' in the name column."}
+{"question_id": 857, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 859, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 861, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 862, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 865, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query filters for position '1' which is not required to find the oldest driver."}
+{"question_id": 866, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: lapTimes.time is not in the correct format"}
+{"question_id": 868, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query uses the wrong filter value; it should look for 'Malaysian Grand Prix' in the 'name' column, not '%Grand Prix%'."}
+{"question_id": 869, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 872, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value format"}
+{"question_id": 875, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 877, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 879, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: lapTimes.time is not the same as fastestLapSpeed"}
+{"question_id": 881, "db_id": "formula_1", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "The query uses the 'results' table but does not account for drivers who may not have results (e.g., retired or not classified)."}
+{"question_id": 884, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 892, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 894, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 895, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 896, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column"}
+{"question_id": 897, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query uses driverStandings which does not track wins, and the max points may not reflect the most wins."}
+{"question_id": 898, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 901, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 902, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 904, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'fastestLapTime' is not in 'results' table"}
+{"question_id": 906, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 909, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 910, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 912, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 915, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 928, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 930, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 931, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 933, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 937, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong race name filter value"}
+{"question_id": 940, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 944, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the 'time' column which is not suitable for calculating percentage faster due to its format."}
+{"question_id": 945, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 948, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 950, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 951, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: Uses constructorResults which doesn't track points per race, and doesn't account for multiple races correctly"}
+{"question_id": 954, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 955, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query incorrectly uses the 'results' table without joining with 'driverStandings' to identify champions."}
+{"question_id": 960, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The 'fastestLapSpeed' column is not present in the 'results' table."}
+{"question_id": 962, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query does not consider the time frame (2000 to 2005) and incorrectly uses the 'number' column instead of lap data."}
+{"question_id": 963, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 964, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 967, "db_id": "formula_1", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Wrong filter value: 'Dutch' is not the correct nationality for Netherlands"}
+{"question_id": 971, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 972, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 977, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 978, "db_id": "formula_1", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 988, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 989, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query uses the wrong table for race time; the 'results' table has 'time' but the actual race time is in the 'races' table."}
+{"question_id": 994, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1001, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1002, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong join and missing table for race information"}
+{"question_id": 1003, "db_id": "formula_1", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 1011, "db_id": "formula_1", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses lapTimes.time which is in text format and not milliseconds, leading to incorrect ordering"}
+{"question_id": 340, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query selects all foil cards, not just 'incredibly powerful' ones."}
+{"question_id": 341, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 344, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 345, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 346, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 347, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 349, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 352, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly uses set_translations.translation for asciiName, which is not the correct field to determine card availability in Chinese Simplified."}
+{"question_id": 356, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 358, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 366, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 368, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 377, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 379, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 383, "db_id": "card_games", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "The 'legalities' table does not have a 'uuid' column that references 'cards.uuid'"}
+{"question_id": 391, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 397, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 402, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query incorrectly assumes that isStorySpotlight is a boolean flag that can be subtracted from 1 to get a percentage, but it's an integer (0 or 1), not a percentage."}
+{"question_id": 405, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 407, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query joins with foreign_data which contains translated type fields, not the original type field from the cards table."}
+{"question_id": 409, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query checks the wrong column for mana ability and misses the foreign data table for ruling text"}
+{"question_id": 412, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The foreign_data table contains translations, not foreign names."}
+{"question_id": 414, "db_id": "card_games", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query uses 'baseSetSize' which is not 180 for the Ravnica block."}
+{"question_id": 415, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 422, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 424, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 427, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 440, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: The 'cards' table does not have a 'name' field with the value 'A Pedra Fellwar'."}
+{"question_id": 459, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query selects only one row using LIMIT 1, which may not return the correct result if there are multiple entries for either card."}
+{"question_id": 462, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 465, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 466, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong join condition: cards.setCode should be joined with sets.code"}
+{"question_id": 468, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 469, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 472, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table: set_translations does not have a 'block' column."}
+{"question_id": 473, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query checks 'isForeignOnly' in 'sets', but the question is about card availability, not set availability."}
+{"question_id": 474, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 477, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The setCode field in the cards table does not include Coldsnap."}
+{"question_id": 479, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 480, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 483, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query should join with set_translations to get the Italian translation of the set code 'Coldsnap'."}
+{"question_id": 484, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: 'setCode' does not exist in the 'cards' table."}
+{"question_id": 486, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: The query does not actually calculate the percentage using the correct data."}
+{"question_id": 487, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query does not define what constitutes an 'incredibly powerful card'."}
+{"question_id": 518, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 522, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 528, "db_id": "card_games", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 529, "db_id": "card_games", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 530, "db_id": "card_games", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query incorrectly uses 'legalities.format' as frame style, which is not related to frame styles."}
+{"question_id": 195, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 197, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not account for bond type in single-bonded molecules."}
+{"question_id": 198, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query calculates average single bonds per molecule but does not account for carcinogenic molecules."}
+{"question_id": 200, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 201, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value for bond type"}
+{"question_id": 206, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition causing incorrect results"}
+{"question_id": 207, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 208, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 212, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 213, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 215, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition between atom and bond"}
+{"question_id": 218, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: 'f' should be 'F' for element"}
+{"question_id": 219, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query does not consider triple bonds or molecule-bond relationships."}
+{"question_id": 220, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 226, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 227, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 228, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "Uses hardcoded values instead of querying the database"}
+{"question_id": 230, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 231, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query incorrectly assumes the label column directly indicates carcinogenic status without analyzing bond types"}
+{"question_id": 234, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 236, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition and duplicate rows"}
+{"question_id": 239, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 240, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 242, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not filter atoms based on their IDs (21 to 25)"}
+{"question_id": 243, "db_id": "toxicology", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 244, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 100.0, "problem": "The query does not address the question about double bonds or carcinogenicity."}
+{"question_id": 245, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly calculates the average number of bonds per molecule, not per atom."}
+{"question_id": 247, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly assumes that all atoms in 'connected' are bonded, but 'connected' only stores pairs of atoms connected by a bond, not all atoms in a molecule."}
+{"question_id": 248, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly identifies triple bonds using bond_type '#' when triple bonds are typically represented by 'triple' or '3'."}
+{"question_id": 249, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: bond.molecule_id should be the molecule_id of the molecule containing TR144_8_19, not the bond itself."}
+{"question_id": 253, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query incorrectly identifies '=' as triple bonds, but triple bonds are typically represented by '#' in the bond_type column."}
+{"question_id": 255, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "The query does not link bonds to carcinogenic information."}
+{"question_id": 260, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Missing join to bond table for triple bonds"}
+{"question_id": 263, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: uses '+' label instead of single bond molecules"}
+{"question_id": 268, "db_id": "toxicology", "outcome": "correct", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition causing incorrect element retrieval"}
+{"question_id": 273, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not account for carcinogenic molecules"}
+{"question_id": 281, "db_id": "toxicology", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not correctly identify the 4th atom of each molecule."}
+{"question_id": 282, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 327, "db_id": "toxicology", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 5, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 11, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 12, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: uses NumGE1500/enroll12 instead of SAT excellence rate"}
+{"question_id": 23, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table: The 'School Name' and 'Street' columns are in the 'schools' table, not 'frpm'."}
+{"question_id": 24, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong join condition and missing school name matching"}
+{"question_id": 25, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 28, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query uses the 'frpm' table but the question refers to 'schools' table for funding type."}
+{"question_id": 31, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query uses the 'frpm' table but does not account for the 'schools' table to get the 'School Name' correctly."}
+{"question_id": 32, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: The query uses the 'frpm' table but the question refers to 'free or reduced price meal count' which is in the 'satscores' table."}
+{"question_id": 37, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table: The 'Street', 'City', 'Zip', and 'State' columns are in the 'schools' table, not the 'frpm' table."}
+{"question_id": 36, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 39, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 40, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong filter value: 'Fresno' is used for City and District, but the District field in schools is 'Fresno Unified'."}
+{"question_id": 41, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query does not correctly filter for virtual schools and does not calculate average reading scores per county correctly."}
+{"question_id": 45, "db_id": "california_schools", "outcome": "correct", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 46, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 47, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the wrong table and lacks proper join with frpm for accurate count"}
+{"question_id": 48, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 62, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 72, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 100.0, "problem": "Wrong table or column: The 'School Name' column is not in the 'frpm' table."}
+{"question_id": 77, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table or column: 'GSserved' is in 'schools' not 'frpm'"}
+{"question_id": 79, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the wrong column name 'Virtual' which is not present in the schools table. The correct column is 'Virtual' but it's spelled incorrectly as 'Virtual' in the table."}
+{"question_id": 82, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "Wrong table: The 'Longitude' column is in the 'schools' table, not the 'frpm' table."}
+{"question_id": 83, "db_id": "california_schools", "outcome": "wrong", "says_correct": false, "confidence": 90.0, "problem": "The query uses the wrong column for magnet program status"}
+{"question_id": 85, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}
+{"question_id": 87, "db_id": "california_schools", "outcome": "wrong", "says_correct": true, "confidence": 100.0, "problem": ""}

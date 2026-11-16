@@ -38,8 +38,13 @@ This question is an active research topic, so the project does **not** claim a n
 | 3 | Confidence signals (5 attempts, self-judge, model-free features) and the abstention model | partly | done for the baseline and both versions |
 | 4 | Freeze, then one run on the test databases | yes | done (11 November): see REPORT.md |
 | 5 | Report, walkthrough, small demo | no | report written (REPORT.md); walkthrough and demo to do |
-| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | done (11-12 November): REPORT.md section 7, including the agent with reasoning mode (test databases) |
+| 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | done (11-12 November): REPORT.md section 5, including the agent with reasoning mode |
 | 7 | Fuller reading of the benchmark's reference answers; independent audit | no | first reading done (docs/benchmark_reading.md); larger sample and audit to do |
+| 8 | Abstention on the strongest setup, voting, questions without hint (extension2_plan.md) | yes | done (12-14 November) |
+| 9 | BIRD's data dictionary (extension3_plan.md) | yes | done (14 November) |
+| 10 | Corrected answer key (Arcwise-Plat-SQL) and reproducibility (extension4_plan.md) | yes | done (15 November) |
+| 11 | Abstention without the hint (extension5_plan.md) | yes | done (16 November) |
+| 12 | Report rewritten with every result; walkthrough, demo, independent audit | no | report done (16 November); the rest to do |
 
 ## Rules kept from the A/B project
 - Development and test data are separated before any result is seen (here: by database).

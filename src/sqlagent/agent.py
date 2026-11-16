@@ -55,8 +55,10 @@ def _values(db_id: str, table: str, column: str, contains: str) -> str:
     return _show(res, limit=12)
 
 
-def run(question: dict, ask=chat, version: int = 1) -> dict:
-    """Answer one benchmark question. Returns {"sql", "steps", "trace"}; sql is "" if the agent gave none."""
+def run(question: dict, ask=chat, version: int = 1, on_step=None) -> dict:
+    """Answer one benchmark question. Returns {"sql", "steps", "trace"}; sql is "" if the agent gave none.
+    on_step, if given, is called after every step with what the agent did and saw (used by the demo only)."""
+    show = on_step or (lambda event: None)
     db = question["db_id"]
     system = SYSTEM.format(max_steps=MAX_STEPS, schema=schema_text(db)) + (SYSTEM_V2_EXTRA if version >= 2 else "")
     objections = set()   # version 2: each objection to a final answer is raised once
@@ -83,6 +85,7 @@ def run(question: dict, ask=chat, version: int = 1) -> dict:
                     objection = "empty"
             if objection is None or objection in objections:
                 trace.append({"action": "answer"})
+                show({"action": "answer", "sql": sql})
                 return {"sql": sql, "steps": step + 1, "trace": trace}
             objections.add(objection)
             obs = {"constants": "REFUSED: the final query must compute the answer from the tables, not restate numbers.",
@@ -90,6 +93,7 @@ def run(question: dict, ask=chat, version: int = 1) -> dict:
                    "empty": "WARNING: this query returns no rows. Check that the values you filter on are written "
                             "exactly as in the data. If no rows is really the answer, give the same answer again."}[objection]
             trace.append({"action": "objection", "kind": objection})
+            show({"action": "objection", "sql": sql, "observation": obs})
             left = MAX_STEPS - step - 1
             msgs += [{"role": "assistant", "content": raw[:1500]},
                      {"role": "user", "content": f"Result: {obs}\n({left} step{'s' if left != 1 else ''} left)"}]
@@ -100,16 +104,20 @@ def run(question: dict, ask=chat, version: int = 1) -> dict:
             if res["ok"] and res["rows"]:
                 last_ok = str(act["sql"]).strip()
             trace.append({"action": "query", "ok": res["ok"], "rows": len(res["rows"]) if res["ok"] else None})
+            show({"action": "query", "sql": str(act["sql"]), "observation": obs})
         elif kind == "values" and act.get("table") and act.get("column"):
             obs = _values(db, str(act["table"]), str(act["column"]), str(act.get("contains", "")))
             trace.append({"action": "values", "ok": not obs.startswith("ERROR")})
+            show({"action": "values", "table": str(act["table"]), "column": str(act["column"]), "contains": str(act.get("contains", "")), "observation": obs})
         else:
             obs = 'ERROR: reply with one JSON object whose "action" is "query", "values" or "answer".'
             trace.append({"action": "invalid"})
+            show({"action": "invalid", "observation": obs})
         left = MAX_STEPS - step - 1
         msgs += [{"role": "assistant", "content": raw[:1500]},
                  {"role": "user", "content": f"Result: {obs}\n({left} step{'s' if left != 1 else ''} left"
                                              + ("; give your answer now)" if left == 1 else ")")}]
     # out of steps: fall back on the last query that returned something
     trace.append({"action": "fallback"})
+    show({"action": "fallback", "sql": last_ok})
     return {"sql": last_ok, "steps": MAX_STEPS, "trace": trace}
