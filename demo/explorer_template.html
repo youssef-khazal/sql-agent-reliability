@@ -1,0 +1,187 @@
+<title>SQL Agent Results Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --paper: #f2f4f7; --sheet: #ffffff; --ink: #18202e; --muted: #5a6475; --rule: #d6dbe3;
+  --stamp: #2a47c9; --stamp-soft: rgba(42,71,201,.09); --ochre: #a86a00; --ochre-soft: rgba(168,106,0,.12);
+  --good: #23784b; --bad: #b0332b; --bad-soft: rgba(176,51,43,.10); --good-soft: rgba(35,120,75,.10);
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10141b; --sheet: #171d27; --ink: #e5e9f0; --muted: #9aa4b5; --rule: #2a3242;
+  --stamp: #8ea2ff; --stamp-soft: rgba(142,162,255,.12); --ochre: #e0a640; --ochre-soft: rgba(224,166,64,.14);
+  --good: #5cc98d; --bad: #ef7b72; --bad-soft: rgba(239,123,114,.12); --good-soft: rgba(92,201,141,.12); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10141b; --sheet: #171d27; --ink: #e5e9f0; --muted: #9aa4b5; --rule: #2a3242;
+  --stamp: #8ea2ff; --stamp-soft: rgba(142,162,255,.12); --ochre: #e0a640; --ochre-soft: rgba(224,166,64,.14);
+  --good: #5cc98d; --bad: #ef7b72; --bad-soft: rgba(239,123,114,.12); --good-soft: rgba(92,201,141,.12); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+h1 { font: 800 clamp(26px, 4vw, 36px)/1.1 var(--display); font-stretch: 85%; margin: 0; text-wrap: balance; }
+.eyebrow { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--stamp); }
+.lead { color: var(--muted); max-width: 78ch; margin: 6px 0 0; }
+.lbl { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.controls { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.controls label { display: grid; gap: 4px; min-width: 0; }
+select, input { width: 100%; font: 14px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 9px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button { font: 600 13px var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.presets button[aria-pressed="true"] { border-color: var(--stamp); color: var(--stamp); background: var(--stamp-soft); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.stat b { font: 800 24px var(--display); font-stretch: 85%; display: block; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12.5px; color: var(--muted); }
+.list { display: grid; gap: 8px; }
+.q { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; min-width: 0; }
+.q > button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; }
+.q > button:focus-visible { outline: 2px solid var(--stamp); outline-offset: -2px; border-radius: 8px; }
+.qmeta { font: 12px var(--mono); color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.qtext { font-weight: 600; grid-column: 1; min-width: 0; }
+.dots { display: flex; gap: 4px; grid-row: 1 / span 2; grid-column: 2; align-items: center; }
+.dot { width: 12px; height: 12px; border-radius: 3px; background: var(--rule); }
+.dot.c { background: var(--good); } .dot.w { background: var(--bad); } .dot.e { background: var(--ochre); }
+@media (max-width: 640px) { .q > button { grid-template-columns: 1fr; } .dots { grid-row: auto; grid-column: 1; } }
+.detail { border-top: 1px solid var(--rule); padding: 14px; display: grid; gap: 14px; }
+.detail[hidden] { display: none; }
+.tag { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 3px; background: var(--stamp-soft); color: var(--stamp); white-space: nowrap; }
+.tag.c { background: var(--good-soft); color: var(--good); } .tag.w { background: var(--bad-soft); color: var(--bad); } .tag.e { background: var(--ochre-soft); color: var(--ochre); }
+pre { margin: 0; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; background: var(--paper); border-radius: 5px; padding: 8px 10px; font-variant-ligatures: none; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--rule); padding: 4px 9px; text-align: left; }
+th { font: 600 11.5px var(--mono); color: var(--muted); font-variant-ligatures: none; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.box { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: grid; gap: 6px; min-width: 0; }
+.box .h { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--muted); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.more { justify-self: center; font: 600 14px var(--body); background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 16px; cursor: pointer; }
+.why { border-left: 3px solid var(--ochre); background: var(--ochre-soft); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 13.5px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 14px; }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">sql-agent-reliability · results explorer</span>
+  <h1>Every test answer, as it was scored</h1>
+  <p class="lead">The 231 questions of the five test databases, never used to build the system. For each: the question, the benchmark's reference query on the original and the corrected answer key, what each setup answered, and what the checker decided. Pick a setup, filter, and open any question.</p>
+</header>
+
+<div class="presets" id="presets" role="group" aria-label="Quick views"></div>
+
+<div class="controls">
+  <label><span class="lbl">Setup</span><select id="setup"></select></label>
+  <label><span class="lbl">Answer key</span><select id="key"><option value="o">Original (BIRD Mini-Dev)</option><option value="f">Corrected (Arcwise-Plat-SQL, 2026)</option></select></label>
+  <label><span class="lbl">Outcome</span><select id="outcome"><option value="">All</option><option value="correct">Correct</option><option value="wrong">Silent error</option><option value="error">Visible error</option></select></label>
+  <label><span class="lbl">Checker</span><select id="checker"><option value="">All</option><option value="answer">Would answer</option><option value="abstain">Would say "not sure"</option></select></label>
+  <label><span class="lbl">Database</span><select id="db"><option value="">All five</option></select></label>
+  <label><span class="lbl">Search</span><input id="search" placeholder="word in the question or query"></label>
+</div>
+
+<div class="stats" id="stats"></div>
+<div class="legend"><span><i style="background:var(--good)"></i>correct</span><span><i style="background:var(--bad)"></i>silent error</span><span><i style="background:var(--ochre)"></i>visible error</span><span>One square per setup, in the order of the Setup menu.</span></div>
+<div class="list" id="list"></div>
+<button class="more" id="more" hidden>Show more</button>
+
+<footer>Data: BIRD Mini-Dev (CC BY-SA 4.0) and Arcwise-Plat-SQL (Jin et al., VLDB 2026, CC BY-SA 4.0). Models: Qwen3-8B and Qwen2.5-Coder 7B, run locally. The checker's probability is the frozen abstention model of the report (main agent: fitted with hints; agent without hint: fitted without hints); "would answer" means above its strictest threshold. Full method and limits: REPORT.md.</footer>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CLS = {correct: "c", wrong: "w", error: "e", no_answer: "e"};
+const NAME = {correct: "correct", wrong: "silent error", error: "visible error", no_answer: "visible error (no query)", unscorable: "unscorable"};
+const norm = o => o === "no_answer" ? "error" : o;
+const S = DATA.setups;
+$("#setup").innerHTML = S.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+$("#setup").value = "agent2";
+const dbs = [...new Set(DATA.questions.map(q => q.db))];
+$("#db").innerHTML += dbs.map(d => `<option value="${d}">${d.replaceAll("_", " ")}</option>`).join("");
+const PRESETS = [
+  {name: "Everything", set: {setup: "agent2", key: "o", outcome: "", checker: "", db: "", search: ""}},
+  {name: "Silent errors the checker let through", set: {setup: "agent2", key: "o", outcome: "wrong", checker: "answer"}},
+  {name: "Correct answers it held back", set: {setup: "agent2", key: "o", outcome: "correct", checker: "abstain"}},
+  {name: "Wrong on the original key, right on the corrected one", special: "flip", set: {setup: "agent2_think", key: "f"}},
+  {name: "Realistic: agent without hint", set: {setup: "agent2_nohint", key: "o", outcome: "", checker: ""}},
+];
+let special = null;
+$("#presets").innerHTML = PRESETS.map((p, i) => `<button data-i="${i}" aria-pressed="${i === 0}">${esc(p.name)}</button>`).join("");
+$("#presets").querySelectorAll("button").forEach(b => b.onclick = () => {
+  const p = PRESETS[b.dataset.i];
+  for (const [k, v] of Object.entries(p.set)) $("#" + k).value = v;
+  special = p.special || null;
+  $("#presets").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+["setup", "key", "outcome", "checker", "db", "search"].forEach(id => $("#" + id).addEventListener("input", () => {
+  special = null; $("#presets").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); render();
+}));
+function outcomeOf(a, key) { if (!a) return null; return norm(key === "f" ? (a.fixed_outcome || a.outcome) : a.outcome); }
+function resultTable(r) {
+  if (!r) return "";
+  if (!r.ok) return `<div class="note">Error: ${esc(r.error)}</div>`;
+  if (!r.rows.length) return `<div class="note">No rows.</div>`;
+  return `<div class="scroll"><table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.rows.map(row => `<tr>${row.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${r.total > r.rows.length ? `<div class="note">${r.total} rows; first ${r.rows.length} shown.</div>` : ""}`;
+}
+function detail(q) {
+  const ans = S.map(s => {
+    const a = q.answers[s.id]; if (!a) return "";
+    const o = norm(a.outcome), f = a.fixed_outcome ? norm(a.fixed_outcome) : null;
+    const chk = a.checker ? `<span class="tag">checker ${Math.round(a.checker.p * 100)}% → ${a.checker.answer ? "answer" : "not sure"}</span>` : "";
+    return `<div class="box"><div class="h"><b>${esc(s.name)}</b><span class="tag ${CLS[o] || ""}">original: ${NAME[a.outcome] || o}</span>${f ? `<span class="tag ${CLS[f] || ""}">corrected: ${NAME[a.fixed_outcome] || f}</span>` : ""}${chk}${a.steps ? `<span class="note">${a.steps} step(s)</span>` : ""}</div>
+      ${a.sql ? `<pre>${esc(a.sql)}</pre>` : `<div class="note">No query.</div>`}${a.result ? resultTable(a.result) : ""}
+      ${a.fixed_sql ? `<div class="note">Answered again for the reworded question:</div><pre>${esc(a.fixed_sql)}</pre>` : ""}</div>`;
+  }).join("");
+  const fx = q.fixed ? `<div class="box"><div class="h"><b>Corrected reference</b><span class="tag">Arcwise-Plat-SQL</span></div>
+      ${q.fixed.question ? `<div class="note">Question reworded: ${esc(q.fixed.question)}</div>` : ""}${q.fixed.hint ? `<div class="note">Hint changed: ${esc(q.fixed.hint)}</div>` : ""}
+      <pre>${esc(q.fixed.sql)}</pre>${resultTable(q.fixed.result)}</div>` : `<div class="box"><div class="h"><b>Corrected reference</b></div><div class="note">Unchanged in the corrected answer key.</div></div>`;
+  return `<div class="note">${q.hint ? `Hint: ${esc(q.hint)}` : "No hint."}</div>
+    <div class="two"><div class="box"><div class="h"><b>Original reference</b><span class="tag">BIRD Mini-Dev</span></div><pre>${esc(q.ref.sql)}</pre>${resultTable(q.ref.result)}</div>${fx}</div>
+    <div class="two">${ans}</div>`;
+}
+let shown = 40, current = [];
+function render() {
+  const setup = $("#setup").value, key = $("#key").value, oc = $("#outcome").value, ck = $("#checker").value, db = $("#db").value;
+  const text = $("#search").value.trim().toLowerCase();
+  current = DATA.questions.filter(q => {
+    const a = q.answers[setup]; if (!a) return false;
+    if (special === "flip") return norm(a.outcome) !== "correct" && norm(a.fixed_outcome) === "correct";
+    if (oc && outcomeOf(a, key) !== oc) return false;
+    if (ck) { if (!a.checker) return false; if ((ck === "answer") !== a.checker.answer) return false; }
+    if (db && q.db !== db) return false;
+    if (text && !(q.question.toLowerCase().includes(text) || (a.sql || "").toLowerCase().includes(text))) return false;
+    return true;
+  });
+  const o = current.map(q => outcomeOf(q.answers[setup], key));
+  const n = o.length || 1, pct = k => Math.round(100 * o.filter(x => x === k).length / n);
+  const hasChk = current.some(q => q.answers[setup].checker);
+  $("#stats").innerHTML = `<div class="stat"><b>${current.length}</b><span>questions shown</span></div>
+    <div class="stat"><b>${pct("correct")}%</b><span>correct</span></div><div class="stat"><b>${pct("wrong")}%</b><span>silent errors</span></div>
+    <div class="stat"><b>${pct("error")}%</b><span>visible errors</span></div>` +
+    (hasChk ? `<div class="stat"><b>${current.filter(q => q.answers[setup].checker?.answer).length}</b><span>the checker would answer</span></div>` : "");
+  shown = 40; draw();
+}
+function draw() {
+  const key = $("#key").value;
+  $("#list").innerHTML = current.slice(0, shown).map(q => {
+    const dots = S.map(s => { const o = outcomeOf(q.answers[s.id], key); return `<span class="dot ${CLS[o] || ""}" title="${esc(s.name)}: ${o ? NAME[o] : "not run"}"></span>`; }).join("");
+    return `<div class="q"><button aria-expanded="false" data-id="${q.id}"><div class="qmeta"><span>#${q.id}</span><span>${q.db.replaceAll("_", " ")}</span><span>${q.difficulty}</span>${q.fixed ? "<span>reference corrected</span>" : ""}</div><div class="qtext">${esc(q.question)}</div><div class="dots" aria-label="outcomes per setup">${dots}</div></button><div class="detail" hidden></div></div>`;
+  }).join("") || `<div class="note">No question matches these filters.</div>`;
+  $("#list").querySelectorAll(".q > button").forEach(b => b.onclick = () => {
+    const d = b.nextElementSibling, open = d.hidden;
+    if (open && !d.innerHTML) d.innerHTML = detail(DATA.questions.find(q => q.id == b.dataset.id));
+    d.hidden = !open; b.setAttribute("aria-expanded", open);
+  });
+  $("#more").hidden = current.length <= shown;
+}
+$("#more").onclick = () => { shown += 40; draw(); };
+render();
+</script>

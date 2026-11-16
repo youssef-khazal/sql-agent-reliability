@@ -34,6 +34,7 @@ PORT = 8765
 PAGE = ROOT / "demo" / "app.html"
 MODELS = {True: json.loads((ROOT / "results" / "abstention_agent2.json").read_text()),
           False: json.loads((ROOT / "results" / "abstention_agent2_nohint_nohint.json").read_text())}
+FEATURED = {1251}   # the question followed in the walkthrough: listed first
 LOCK = threading.Lock()   # one question at a time: the GPU runs one model call at a time anyway
 
 
@@ -44,8 +45,9 @@ def databases() -> list[dict]:
         con = connect(db)
         tables = [r[0] for r in con.execute("select name from sqlite_master where type='table' and name not like 'sqlite_%' order by name")]
         con.close()
+        mine = sorted((q for q in qs if q["db_id"] == db), key=lambda q: q["question_id"] not in FEATURED)
         ex = [{"id": q["question_id"], "question": q["question"], "hint": q["evidence"] or "", "difficulty": q["difficulty"]}
-              for q in qs if q["db_id"] == db][:8]
+              for q in mine][:8]
         out.append({"id": db, "half": "test" if db in TEST_DBS else "development", "tables": tables, "examples": ex})
     return out
 

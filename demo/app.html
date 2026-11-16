@@ -27,7 +27,7 @@ header { border-bottom: 1px solid var(--rule); background: var(--sheet); }
 main { max-width: 1280px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
 @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 .panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
-.lbl { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lbl { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 select, textarea, input { width: 100%; font: 15px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 10px; }
 textarea { min-height: 84px; resize: vertical; }
 button.go { font: 700 15px var(--body); background: var(--stamp); color: var(--sheet); border: 0; border-radius: 6px; padding: 11px; cursor: pointer; }
@@ -43,6 +43,7 @@ button.go:disabled { opacity: .5; cursor: default; }
 .card .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .tag { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 3px; background: var(--stamp-soft); color: var(--stamp); text-transform: uppercase; letter-spacing: .05em; }
 .tag.g { background: var(--good-soft); color: var(--good); } .tag.r { background: var(--bad-soft); color: var(--bad); } .tag.o { background: var(--ochre-soft); color: var(--ochre); }
+pre, .obs, .chip, th { font-variant-ligatures: none; }
 pre { margin: 0; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; background: var(--paper); border-radius: 5px; padding: 8px 10px; }
 .obs { font: 12.5px/1.5 var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-word; }
 .scroll { overflow-x: auto; }

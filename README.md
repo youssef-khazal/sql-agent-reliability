@@ -38,6 +38,16 @@ Thirty predictions were committed before the runs they concern; 27 held.
 Full write-up, with both answer keys, every prediction, related work and limits:
 **[REPORT.md](REPORT.md)**.
 
+## Demo
+
+- **Live, on your machine** (needs Ollama with `qwen3:8b`): `python scripts/demo.py`, then open
+  http://localhost:8765. Pick a database, ask a question, watch the agent look up values and test queries,
+  then see the checker's verdict ("answer" or "not sure") with the signals behind it. For the benchmark's
+  example questions it also shows the verdict of both answer keys.
+- **Results explorer, no GPU needed:** open `demo/explorer.html` in a browser. Every test answer of the
+  main setups, on both answer keys, with the checker's decision and filters such as "silent errors the
+  checker let through" (rebuilt with `python scripts/build_explorer.py`).
+
 ## Repository
 
 | Path | Content |
@@ -48,6 +58,7 @@ Full write-up, with both answer keys, every prediction, related work and limits:
 | `docs/plan.md` | The plan and its state |
 | `docs/test_plan.md`, `docs/variants_plan.md`, `docs/extension2_plan.md` ... `docs/extension5_plan.md` | Predictions, each committed before the corresponding runs |
 | `docs/benchmark_reading.md` | The confident answers scored as wrong, read one by one |
+| `demo/` | The live demo page and the results explorer |
 
 ## Run it
 

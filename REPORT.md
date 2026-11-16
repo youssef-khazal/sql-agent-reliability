@@ -388,6 +388,12 @@ reasoning agent 49 s. The abstention model adds five attempts and one self-judge
 - **Abstention is not safety.** Even at its strictest threshold, 7-30% of the answers given are wrong
   depending on the setting, and most questions are declined.
 - **The code model** may have seen the benchmark's conventions in training (section 5).
+- **The agreement signal is strict about format.** Two results agree only if they are identical, so an
+  attempt that returns the same information with one column more or fewer counts as disagreeing. On the
+  development databases, 10 of the agent's 118 answers with low agreement were such format mismatches,
+  and 7 of them were correct answers that the checker would hold back. Comparing only the columns two
+  results share is left for future work: the problem was noticed in the live demo, after all results
+  were known, and changing a signal now would mean refitting every abstention model.
 
 ## 17. Reproduce
 
