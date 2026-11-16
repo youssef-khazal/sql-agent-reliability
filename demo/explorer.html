@@ -91,7 +91,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule)
 <div class="list" id="list"></div>
 <button class="more" id="more" hidden>Show more</button>
 
-<footer>Data: BIRD Mini-Dev (CC BY-SA 4.0) and Arcwise-Plat-SQL (Jin et al., VLDB 2026, CC BY-SA 4.0). Models: Qwen3-8B and Qwen2.5-Coder 7B, run locally. The checker's probability is the frozen abstention model of the report (main agent: fitted with hints; agent without hint: fitted without hints); "would answer" means above its strictest threshold. Full method and limits: REPORT.md.</footer>
+<footer>Data: BIRD Mini-Dev (CC BY-SA 4.0) and Arcwise-Plat-SQL (Jin et al., VLDB 2026, CC BY-SA 4.0). Models: Qwen3-8B and Qwen2.5-Coder 7B, run locally. Outcomes use BIRD's strict rule: an answer with an extra column counts as wrong. The checker's probability is the frozen abstention model of the report (main agent: fitted with hints; agent without hint: fitted without hints); "would answer" means above its strictest threshold. Full method and limits: REPORT.md.</footer>
 </div>
 
 <script>
@@ -139,7 +139,7 @@ function detail(q) {
     const chk = a.checker ? `<span class="tag">checker ${Math.round(a.checker.p * 100)}% → ${a.checker.answer ? "answer" : "not sure"}</span>` : "";
     return `<div class="box"><div class="h"><b>${esc(s.name)}</b><span class="tag ${CLS[o] || ""}">original: ${NAME[a.outcome] || o}</span>${f ? `<span class="tag ${CLS[f] || ""}">corrected: ${NAME[a.fixed_outcome] || f}</span>` : ""}${chk}${a.steps ? `<span class="note">${a.steps} step(s)</span>` : ""}</div>
       ${a.sql ? `<pre>${esc(a.sql)}</pre>` : `<div class="note">No query.</div>`}${a.result ? resultTable(a.result) : ""}
-      ${a.fixed_sql ? `<div class="note">Answered again for the reworded question:</div><pre>${esc(a.fixed_sql)}</pre>` : ""}</div>`;
+      ${a.fixed_sql ? `<div class="note">Answered again for the reworded question${a.checker ? " (the checker's verdict above belongs to the original answer)" : ""}:</div><pre>${esc(a.fixed_sql)}</pre>` : ""}</div>`;
   }).join("");
   const fx = q.fixed ? `<div class="box"><div class="h"><b>Corrected reference</b><span class="tag">Arcwise-Plat-SQL</span></div>
       ${q.fixed.question ? `<div class="note">Question reworded: ${esc(q.fixed.question)}</div>` : ""}${q.fixed.hint ? `<div class="note">Hint changed: ${esc(q.fixed.hint)}</div>` : ""}

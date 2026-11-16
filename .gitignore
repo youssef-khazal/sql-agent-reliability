@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .venv/
 results/explorer_cache.json
+results/audit_shapes_cache.json

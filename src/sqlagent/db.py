@@ -61,7 +61,7 @@ def execute(db_id: str, sql: str, timeout: float = 30.0, max_rows: int = 100_000
         rows = cur.fetchmany(max_rows + 1)
         cols = [d[0] for d in cur.description] if cur.description else []
         return {"ok": True, "rows": rows[:max_rows], "columns": cols, "truncated": len(rows) > max_rows}
-    except sqlite3.Error as e:
+    except (sqlite3.Error, sqlite3.Warning) as e:   # Warning: e.g. two statements in one query (Python < 3.12)
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
     finally:
         timer.cancel()

@@ -1,0 +1,112 @@
+[
+ {
+  "database": "california_schools",
+  "dictionary": false,
+  "prompt_tokens": 3445
+ },
+ {
+  "database": "card_games",
+  "dictionary": false,
+  "prompt_tokens": 4455
+ },
+ {
+  "database": "debit_card_specializing",
+  "dictionary": false,
+  "prompt_tokens": 915
+ },
+ {
+  "database": "formula_1",
+  "dictionary": false,
+  "prompt_tokens": 3130
+ },
+ {
+  "database": "student_club",
+  "dictionary": false,
+  "prompt_tokens": 2196
+ },
+ {
+  "database": "toxicology",
+  "dictionary": false,
+  "prompt_tokens": 691
+ },
+ {
+  "database": "codebase_community",
+  "dictionary": false,
+  "prompt_tokens": 3005
+ },
+ {
+  "database": "european_football_2",
+  "dictionary": false,
+  "prompt_tokens": 6316
+ },
+ {
+  "database": "financial",
+  "dictionary": false,
+  "prompt_tokens": 1950
+ },
+ {
+  "database": "superhero",
+  "dictionary": false,
+  "prompt_tokens": 1129
+ },
+ {
+  "database": "thrombosis_prediction",
+  "dictionary": false,
+  "prompt_tokens": 2011
+ },
+ {
+  "database": "california_schools",
+  "dictionary": true,
+  "prompt_tokens": 5056
+ },
+ {
+  "database": "card_games",
+  "dictionary": true,
+  "prompt_tokens": 6748
+ },
+ {
+  "database": "debit_card_specializing",
+  "dictionary": true,
+  "prompt_tokens": 966
+ },
+ {
+  "database": "formula_1",
+  "dictionary": true,
+  "prompt_tokens": 4066
+ },
+ {
+  "database": "student_club",
+  "dictionary": true,
+  "prompt_tokens": 3035
+ },
+ {
+  "database": "toxicology",
+  "dictionary": true,
+  "prompt_tokens": 948
+ },
+ {
+  "database": "codebase_community",
+  "dictionary": true,
+  "prompt_tokens": 3817
+ },
+ {
+  "database": "european_football_2",
+  "dictionary": true,
+  "prompt_tokens": 8424
+ },
+ {
+  "database": "financial",
+  "dictionary": true,
+  "prompt_tokens": 2644
+ },
+ {
+  "database": "superhero",
+  "dictionary": true,
+  "prompt_tokens": 1763
+ },
+ {
+  "database": "thrombosis_prediction",
+  "dictionary": true,
+  "prompt_tokens": 3043
+ }
+]

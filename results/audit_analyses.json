@@ -1,0 +1,133 @@
+{
+ "pooled_accuracy": {
+  "baseline": {
+   "questions": 497,
+   "correct": 0.384
+  },
+  "agent2": {
+   "questions": 497,
+   "correct": 0.447
+  },
+  "baseline_think": {
+   "questions": 497,
+   "correct": 0.549
+  },
+  "agent2_think": {
+   "questions": 497,
+   "correct": 0.559
+  },
+  "reasoning_vote": {
+   "questions": 497,
+   "correct": 0.586
+  }
+ },
+ "main_checker": {
+  "development_loo": {
+   "cutoff": 0.7497,
+   "answered": 0.199,
+   "wrong_among_answered": 0.226,
+   "n": 53
+  },
+  "development_auroc": 0.762,
+  "test": {
+   "kept": 64,
+   "wrong": 8,
+   "auroc": 0.833
+  },
+  "test_by_database": {
+   "codebase_community": {
+    "kept": 11,
+    "wrong": 3
+   },
+   "european_football_2": {
+    "kept": 13,
+    "wrong": 2
+   },
+   "financial": {
+    "kept": 3,
+    "wrong": 1
+   },
+   "superhero": {
+    "kept": 26,
+    "wrong": 1
+   },
+   "thrombosis_prediction": {
+    "kept": 11,
+    "wrong": 1
+   }
+  },
+  "wrong_among_kept_ci95_resampling_databases": [
+   0.06,
+   0.244
+  ]
+ },
+ "simpler_checkers": {
+  "rule_all_agree_and_approved": {
+   "kept": 83,
+   "wrong": 15
+  },
+  "two_signals_agreement_and_verdict": {
+   "auroc": 0.795,
+   "wrong_in_top_kept": 11,
+   "kept": 64
+  },
+  "without_the_five_attempts": {
+   "auroc": 0.824,
+   "wrong_in_top_kept": 9,
+   "kept": 64
+  },
+  "full_model": {
+   "auroc": 0.833,
+   "wrong_in_top_kept": 8,
+   "kept": 64
+  }
+ },
+ "reasoning_on_identical_text": {
+  "dev_original": {
+   "questions": 193,
+   "change_in_silent_errors": -0.13,
+   "ci95": [
+    -0.202,
+    -0.057
+   ]
+  },
+  "dev_corrected": {
+   "questions": 193,
+   "change_in_silent_errors": -0.114,
+   "ci95": [
+    -0.192,
+    -0.036
+   ]
+  },
+  "test_original": {
+   "questions": 179,
+   "change_in_silent_errors": -0.084,
+   "ci95": [
+    -0.156,
+    -0.011
+   ]
+  },
+  "test_corrected": {
+   "questions": 179,
+   "change_in_silent_errors": -0.123,
+   "ci95": [
+    -0.19,
+    -0.05
+   ]
+  }
+ },
+ "silent_error_shapes_test": {
+  "baseline": {
+   "other": 71,
+   "missing_column": 4,
+   "extra_columns": 18,
+   "rounding_only": 5
+  },
+  "agent2": {
+   "rounding_only": 5,
+   "other": 75,
+   "missing_column": 4,
+   "extra_columns": 13
+  }
+ }
+}

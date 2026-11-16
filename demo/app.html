@@ -71,7 +71,7 @@ ul.clues { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
     <div><div class="lbl">Database</div><select id="db"></select></div>
     <div><div class="lbl">Tables</div><div class="chips" id="tables"></div></div>
     <div><div class="lbl">Example questions from the benchmark</div><div class="examples" id="examples"></div>
-      <p class="note">Examples come with the benchmark's correct answer, so the page can also tell you whether the AI was right.</p></div>
+      <p class="note">Examples come with the benchmark's reference answer, so the page can also show how the AI's answer was scored.</p></div>
     <div><div class="lbl">Your question</div><textarea id="q" placeholder="e.g. How many accounts were opened in 1995?"></textarea></div>
     <div><div class="lbl">Hint (optional)</div><input id="hint" placeholder="Leave empty, as a real user would">
       <p class="note">With a hint the checker fitted with hints is used; without, the one fitted without hints.</p></div>
@@ -137,7 +137,7 @@ function handle(e) {
       <div>Estimated chance this answer is right: <b>${Math.round(e.p * 100)}%</b>. The system answers above <b>${Math.round(e.threshold * 100)}%</b> (the strictest frozen threshold, model ${esc(e.model)}).</div>
       <div class="meter"><div class="fill" style="width:${e.p * 100}%"></div><div class="cut" style="left:${e.threshold * 100}%"></div></div>
       <div><div class="lbl">The clues</div><ul class="clues">${clues}</ul></div>
-      <div class="note">On the development databases, about ${Math.round(e.expected_wrong * 100)}% of the answers above this threshold were still wrong. The checker lowers the risk; it does not remove it.</div>
+      <div class="note">On the development databases, about ${Math.round(e.expected_wrong * 100)}% of the answers above this threshold were still wrong. The checker lowers the risk; it does not remove it. On the development databases it was fitted on these very questions, so its estimate is optimistic there; for a question you type yourself it is an extrapolation.</div>
     </div>`);
   } else if (e.type === "error") add(`<div class="card err">${esc(e.text)}</div>`);
   else if (e.type === "done" && phaseEl) { phaseEl.remove(); phaseEl = null; }
