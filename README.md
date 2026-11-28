@@ -20,6 +20,9 @@ Results are reported against the original answer key and against the corrected o
 Before publication the whole project was audited; what was found and fixed is in
 [docs/audit_2026-11.md](docs/audit_2026-11.md).
 
+**Browse every answer online:** [results explorer](https://huggingface.co/spaces/youssef-khazal/sql-agent-explorer)
+(no installation).
+
 **Follow-up:** [sql-label-noise](https://github.com/youssef-khazal/sql-label-noise) fine-tunes a small model on
 the benchmark's original vs expert-corrected training answers and measures the same silent errors.
 
@@ -62,7 +65,8 @@ Full write-up, with both answer keys, every prediction, related work and limits:
   http://localhost:8765. Pick a database, ask a question, watch the agent look up values and test queries,
   then see the checker's verdict ("answer" or "not sure") with the signals behind it. For the benchmark's
   example questions it also shows the verdict of both answer keys.
-- **Results explorer, no GPU needed:** open `demo/explorer.html` in a browser. Every test answer of the
+- **Results explorer, online:** [huggingface.co/spaces/youssef-khazal/sql-agent-explorer](https://huggingface.co/spaces/youssef-khazal/sql-agent-explorer),
+  or open `demo/explorer.html` in a browser. Every test answer of the
   main setups, on both answer keys, with the checker's decision and filters such as "silent errors the
   checker let through" (rebuilt with `python scripts/build_explorer.py`).
 
