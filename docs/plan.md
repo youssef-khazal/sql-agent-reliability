@@ -39,18 +39,18 @@ This question is an active research topic, so the project does **not** claim a n
 | 4 | Freeze, then one run on the test databases | yes | done (11 November): see REPORT.md |
 | 5 | Report, walkthrough, small demo | no | report written (REPORT.md); walkthrough and demo to do |
 | 6 | Extension, reported apart: reasoning mode, and a model trained for code | yes | done (11-12 November): REPORT.md section 5, including the agent with reasoning mode |
-| 7 | Fuller reading of the benchmark's reference answers; independent audit | no | done: reading in docs/benchmark_reading.md, audit in docs/audit_2026-11.md (16 November) |
+| 7 | Fuller reading of the benchmark's reference answers; audit | no | done: reading in docs/benchmark_reading.md, audit in docs/audit_2026-11.md (16 November) |
 | 8 | Abstention on the strongest setup, voting, questions without hint (extension2_plan.md) | yes | done (12-14 November) |
 | 9 | BIRD's data dictionary (extension3_plan.md) | yes | done (14 November) |
 | 10 | Corrected answer key (Arcwise-Plat-SQL) and reproducibility (extension4_plan.md) | yes | done (15 November) |
 | 11 | Abstention without the hint (extension5_plan.md) | yes | done (16 November) |
-| 12 | Report rewritten with every result; walkthrough, demo, independent audit | no | done (16 November) |
+| 12 | Report rewritten with every result; walkthrough, demo, audit | no | done (16 November) |
 | 12b | Audit fixes; reproducibility of reasoning one-shot and agent, context-window check (extension6_plan.md) | yes | done (16 November): both reruns identical on 231 of 231 questions; prediction 28 failed (largest prompt 6,316 tokens) |
 
 ## Rules kept from the A/B project
 - Development and test data are separated before any result is seen (here: by database).
 - Any surprising result is attacked first: is the measure measuring what we think it measures?
-- Before publication, an independent audit of the whole project.
+- Before publication, an audit of the whole project.
 - Wording stays honest about who did what and about what is new.
 
 ## Results at the time of writing (development databases only, 266 questions, 10 November)
@@ -70,7 +70,7 @@ Kept as written, before the test run. Final results are in REPORT.md.
   (leave one database out): AUROC 0.81. If the agent answers only its most confident 20% of questions,
   21% of those answers are wrong instead of 55%; at 30%, 25%.
 - **The benchmark is part of the noise.** Of the agent's 9 most confident "wrong" answers, read one by
-  one (by Claude), about 5 are real mistakes, 3 are cases where the reference query is debatable (for
+  one (by a language model), about 5 are real mistakes, 3 are cases where the reference query is debatable (for
   example it counts rows where the question asks for customers), and 1 comes from a misspelled value in
   the hint. A fuller reading is planned before any conclusion on the remaining error rate.
 - Version 2 of the agent addresses what version 1 showed: values checked against the data, no answer

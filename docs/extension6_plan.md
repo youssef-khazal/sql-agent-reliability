@@ -1,4 +1,4 @@
-# Step 12: checks requested by the independent audit (decided before the runs, 16 November 2026)
+# Step 12: checks requested by the audit (decided before the runs, 16 November 2026)
 
 The audit (`docs/audit_2026-11.md`) found that run-to-run reproducibility was shown for one setup only
 (the one-shot query without reasoning: 231 of 231 identical queries) but claimed for all, and that the

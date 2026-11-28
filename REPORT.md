@@ -44,7 +44,8 @@ of its questions. Before each round, its plan and predictions were committed to 
 About a quarter of the silent errors return the right information in another shape (extra columns,
 rounding); section 4 gives both counts. This is a careful measurement with one benchmark and one family of
 small models, not a new method. Section 13 places it within existing work, and section 16 lists its limits.
-An independent audit of the project is in [docs/audit_2026-11.md](docs/audit_2026-11.md).
+Before publication the whole project was audited; what was found and fixed is in
+[docs/audit_2026-11.md](docs/audit_2026-11.md).
 
 ## 1. Terms
 

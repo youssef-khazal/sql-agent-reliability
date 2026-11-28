@@ -17,7 +17,8 @@ Benchmark: [BIRD Mini-Dev](https://github.com/bird-bench/mini_dev) (498 question
 split by database: everything was built and tuned on 6 databases, and nothing was tuned on the 5 others.
 Results are reported against the original answer key and against the corrected one published in 2026
 (Arcwise-Plat-SQL). Each round of experiments had its plan and predictions committed before it ran.
-An independent audit is in [docs/audit_2026-11.md](docs/audit_2026-11.md).
+Before publication the whole project was audited; what was found and fixed is in
+[docs/audit_2026-11.md](docs/audit_2026-11.md).
 
 ## Results on the five test databases (231 questions, corrected answer key)
 
@@ -76,7 +77,7 @@ The figures are rebuilt with `python scripts/make_figures.py` (needs matplotlib)
 | `docs/plan.md` | The plan and its state |
 | `docs/test_plan.md`, `docs/variants_plan.md`, `docs/extension2_plan.md` ... `docs/extension6_plan.md` | Plans and predictions, each committed before the corresponding runs |
 | `docs/runs.md` | Every run, its environment variables and its result files |
-| `docs/audit_2026-11.md` | The independent audit and its findings |
+| `docs/audit_2026-11.md` | The audit before publication: findings and fixes |
 | `docs/benchmark_reading.md` | The confident answers scored as wrong, read one by one |
 | `demo/` | The live demo page and the results explorer |
 

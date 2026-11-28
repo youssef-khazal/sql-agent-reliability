@@ -1,4 +1,4 @@
-"""Step 12: the analyses requested by the independent audit (docs/audit_2026-11.md), no GPU.
+"""Step 12: the analyses requested by the audit before publication (docs/audit_2026-11.md), no GPU.
 
     python scripts/audit_analyses.py
 

@@ -1,4 +1,4 @@
-"""Audit S8: do the prompts fit in the model's context window? (needs Ollama, about two minutes)
+"""Audit check: do the prompts fit in the model's context window? (needs Ollama, about two minutes)
 
     python scripts/check_context.py
 
