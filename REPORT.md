@@ -391,7 +391,8 @@ be re-scored without new runs. The informative ones are those that failed: tools
 expected (T1), the code model had fewer silent errors than expected (2, with the caution of section 5),
 reasoning reduced silent errors more than expected once the answer key was corrected (20), and the
 largest schema makes a longer prompt than assumed (28, section 16). Commit
-dates in a private repository show the order of work but are not proof for an outside reader.
+dates in a private repository show the order of work but are not proof for an outside reader; the
+repository was first made public on 28 November 2026.
 
 ## 13. Related work, and what this project adds
 
