@@ -20,6 +20,9 @@ Results are reported against the original answer key and against the corrected o
 Before publication the whole project was audited; what was found and fixed is in
 [docs/audit_2026-11.md](docs/audit_2026-11.md).
 
+**Follow-up:** [sql-label-noise](https://github.com/youssef-khazal/sql-label-noise) fine-tunes a small model on
+the benchmark's original vs expert-corrected training answers and measures the same silent errors.
+
 ## Results on the five test databases (231 questions, corrected answer key)
 
 | | Correct | Silent errors | Visible errors |
